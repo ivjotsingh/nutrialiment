@@ -7,7 +7,6 @@ import Process from "./components/Process";
 import Included from "./components/Included";
 import WhyMansi from "./components/WhyMansi";
 import Stories from "./components/Stories";
-import Booking from "./components/Booking";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import WhatsAppBubble from "./components/WhatsAppBubble";
@@ -31,7 +30,6 @@ export default function App() {
           <Services />
           <Process />
           <Included />
-          <Booking />
           <Contact />
         </main>
         <Footer />

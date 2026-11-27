@@ -45,7 +45,8 @@ and `public/sitemap.xml` if the final domain differs.
 
 ## Static integrations
 
-- Calendly runs as a public client-side embed and stores booking details in Calendly.
+- No third-party booking widget is embedded; "Book a free consultation" buttons open
+  WhatsApp with a pre-filled booking message (see `BOOK_LINK` in `src/lib/constants.ts`).
 - WhatsApp, Instagram, and email actions use normal external links.
 - The contact form opens WhatsApp with the visitor's details and stores nothing locally.
 

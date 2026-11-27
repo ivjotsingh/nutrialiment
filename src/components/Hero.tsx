@@ -71,6 +71,8 @@ export default function Hero() {
               whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
               data-testid="hero-book-consultation-button"
               href={BOOK_LINK}
+              target="_blank"
+              rel="noopener noreferrer"
               className="mt-10 inline-flex items-center gap-3 rounded-full bg-forest px-9 py-[19px] text-[15px] font-semibold text-cream transition-colors duration-300 hover:bg-pine"
             >
               Book a free consultation

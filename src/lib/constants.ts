@@ -4,8 +4,7 @@ export const PHONE_URL = `tel:+${WHATSAPP_NUMBER}`;
 export const waLink = (message: string) =>
   `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 
-export const CALENDLY_URL = "https://calendly.com/mansichadha96/30min";
-export const BOOK_LINK = "#book";
+export const BOOK_LINK = waLink("Hi Mansi, I'd like to book a free consultation.");
 
 export const INSTAGRAM_URL = "https://www.instagram.com/nutrialiment.mansi";
 export const EMAIL_ADDRESS = "nutrialimentbymansi@gmail.com";

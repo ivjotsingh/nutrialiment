@@ -13,12 +13,12 @@ optimized for performance/accessibility/mobile, `npm run build` → deployable `
 - Domain: nutrialiment.in (canonical/sitemap/OG all point there)
 - Contact form: opens WhatsApp chat to +91 99531 75709 with prefilled details, no backend
 - Credential logos: pulled real official logos from the web per user instruction
-- Calendly event: https://calendly.com/mansichadha96/30min
+- Calendly event: https://calendly.com/mansichadha96/30min — superseded 2026-11-27 (Calendly removed; Book CTAs open WhatsApp)
 - Mansi chat prompt: auto-opens after 5 seconds and appears once per browser-tab visit
 
 ## Architecture
 - Repository root — standalone Vite + React 19 + TypeScript + Tailwind app (no Emergent runtime dependency)
-  - src/components: Navbar, Hero, About, Services, Process, Included, WhyMansi, Stories, Booking, CalendlyEmbed, Contact, Footer, Logo, Reveal, WhatsAppBubble
+  - src/components: Navbar, Hero, About, Services, Process, Included, WhyMansi, Stories, Contact, Footer, Logo, Reveal, WhatsAppBubble
   - src/hooks/useLenis.ts — smooth momentum scrolling
   - src/lib/constants.ts — WhatsApp links
   - public/: favicon.svg (sprout-in-circle brand mark), robots.txt, sitemap.xml,
@@ -28,7 +28,7 @@ optimized for performance/accessibility/mobile, `npm run build` → deployable `
 
 ## User personas
 - Prospective nutrition clients (weight, gut, clinical, pregnancy, sports) who enquire via WhatsApp
-- Mansi (site owner) — content updates via code; Calendly booking link is configured
+- Mansi (site owner) — content updates via code; booking CTAs open WhatsApp (no scheduling tool)
 
 ## Implemented (2026-07-06)
 - All 8 sections reproduced from screenshots word-for-word: hero (arch portrait, 6.3kg chip,
@@ -81,7 +81,19 @@ optimized for performance/accessibility/mobile, `npm run build` → deployable `
 - Root-level `npm run build` generates the production `dist/`; the deployment requires only the Git repository, build command, and `dist` output directory.
 - No API is mocked. A real Calendly booking was intentionally not submitted; validation stopped at Enter Details to avoid creating an appointment.
 
+## Implemented (2026-11-27, Calendly removal)
+- Removed the Calendly meeting option entirely: deleted `Booking.tsx` (the `#book` section that
+  existed only to host the calendar) and `CalendlyEmbed.tsx`, plus the `CALENDLY_URL` constant.
+  Earlier entries above describing Calendly are historical and no longer describe current behavior.
+- Booking CTAs in Hero and Why Mansi now open the pre-filled WhatsApp booking message via
+  `BOOK_LINK` (`src/lib/constants.ts`), matching the existing navbar CTA, in a new tab.
+  `BOOK_LINK` is no longer a `#book` anchor and no `#book` section exists.
+- Deleted Calendly cleanup: removed the `assets.calendly.com` / `calendly.com` preconnects from
+  `index.html` and the `.calendly-inline-widget` sizing rules from `src/index.css`.
+- Verified: no Calendly, `#book`, or booking-widget references remain in `src/`, `public/`,
+  `index.html`, or the rebuilt `dist/`.
+
 ## Backlog
 - P0: None.
-- P1: User visual acceptance on the final preview and an optional real Calendly appointment submission by the site owner.
+- P1: User visual acceptance on the final preview.
 - P2: FAQ section, Google reviews section, blog/SEO pages

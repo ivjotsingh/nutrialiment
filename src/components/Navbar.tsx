@@ -2,9 +2,8 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, Mail, Menu, MessageCircle, Phone, X } from "lucide-react";
 import { Logo } from "./Logo";
-import { EMAIL_ADDRESS, EMAIL_URL, PHONE_URL, waLink } from "../lib/constants";
+import { BOOK_LINK, EMAIL_ADDRESS, EMAIL_URL, PHONE_URL, waLink } from "../lib/constants";
 
-const WHATSAPP_BOOK = waLink("Hi Mansi, I'd like to book a free consultation.");
 const WHATSAPP_URL = waLink("Hi Mansi, I'd like to know more about your nutrition programme.");
 
 const LINKS = [
@@ -105,7 +104,7 @@ export default function Navbar() {
         <div className="flex items-center gap-3">
           <motion.a
             data-testid="nav-book-consultation-button"
-            href={WHATSAPP_BOOK}
+            href={BOOK_LINK}
             target="_blank"
             rel="noopener noreferrer"
             whileHover={shouldReduceMotion ? undefined : { scale: 1.02 }}
@@ -153,7 +152,7 @@ export default function Navbar() {
                 </a>
               ))}
               <a
-                href={WHATSAPP_BOOK}
+                href={BOOK_LINK}
                 data-testid="mobile-nav-book-consultation-button"
                 target="_blank"
                 rel="noopener noreferrer"

@@ -129,16 +129,6 @@ textarea:focus-visible {
   animation: floaty 6s ease-in-out infinite;
 }
 
-.calendly-inline-widget,
-.calendly-inline-widget iframe,
-[data-testid="calendly-widget"] iframe {
-  width: 100% !important;
-  min-width: 320px !important;
-  height: 100% !important;
-  min-height: 0 !important;
-  border: 0 !important;
-}
-
 /* grain texture overlay */
 .grain::after {
   content: "";

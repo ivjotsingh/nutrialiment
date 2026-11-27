@@ -13,12 +13,25 @@ const QUALIFICATIONS = [
 
 const ASSOCIATIONS = [
   { img: "/assets/logo-fortis.png", alt: "Fortis", sub: "Clinical Nutritionist" },
-  { img: "/assets/logo-qua.png", alt: "QUA Nutrition", sub: "Senior Nutritionist" },
   { img: "/assets/logo-fitnessfirst.svg", alt: "Fitness First", sub: "Sports Nutrition" },
   { img: null, alt: "IHM PUSA — New Delhi", sub: "Postgraduate, Dietetics", textMark: true },
-  { img: "/assets/logo-ace.png", alt: "ACE logo", sub: "ACE USA Certified, Sports Nutrition" },
   { img: "/assets/logo-yogaalliance.png", alt: "Yoga Alliance", sub: "TTC Yoga Certified" },
+  { img: "/assets/logo-ace.png", alt: "ACE logo", sub: "ACE USA Certified, Sports Nutrition" },
 ];
+
+// Keeps the 2-up grid's hairlines correct for an odd number of tiles: the
+// final tile spans the full width instead of leaving a gap with a stray border.
+function associationCellClass(i: number) {
+  const count = ASSOCIATIONS.length;
+  const trailingSingle = count % 2 === 1 && i === count - 1;
+  const lastRowSize = count % 2 === 1 ? 1 : 2;
+  return [
+    "flex flex-col items-center justify-center gap-3 px-6 py-9",
+    i % 2 === 0 && !trailingSingle ? "border-r border-forest/10" : "",
+    i < count - lastRowSize ? "border-b border-forest/10" : "",
+    trailingSingle ? "col-span-2" : "",
+  ].join(" ");
+}
 
 export default function WhyMansi() {
   const shouldReduceMotion = useReducedMotion();
@@ -59,9 +72,7 @@ export default function WhyMansi() {
                 {ASSOCIATIONS.map((a, i) => (
                   <div
                     key={a.alt}
-                    className={`flex flex-col items-center justify-center gap-3 px-6 py-9 ${
-                      i % 2 === 0 ? "border-r border-forest/10" : ""
-                    } ${i < 4 ? "border-b border-forest/10" : ""}`}
+                    className={associationCellClass(i)}
                   >
                     {a.textMark ? (
                       <span className="text-center">
@@ -123,6 +134,8 @@ export default function WhyMansi() {
               </p>
               <motion.a
                 href={BOOK_LINK}
+                target="_blank"
+                rel="noopener noreferrer"
                 data-testid="why-mansi-book-button"
                 whileHover={shouldReduceMotion ? undefined : { scale: 1.015 }}
                 whileTap={shouldReduceMotion ? undefined : { scale: 0.985 }}
