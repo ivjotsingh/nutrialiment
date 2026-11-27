@@ -160,6 +160,101 @@ textarea:focus-visible {
   will-change: transform;
 }
 
+/* masked word reveal */
+.word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+
+/* rotating hero seal */
+@keyframes seal-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.seal-spin {
+  animation: seal-spin 34s linear infinite;
+}
+
+/* ambient botanical drift */
+@keyframes leaf-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-8deg);
+  }
+  33% {
+    transform: translate3d(10px, -14px, 0) rotate(7deg);
+  }
+  66% {
+    transform: translate3d(-7px, -6px, 0) rotate(-3deg);
+  }
+}
+.leaf-drift {
+  animation-name: leaf-drift;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+/* hero scroll cue */
+@keyframes cue-travel {
+  0% {
+    transform: translateY(-4px);
+    opacity: 0;
+  }
+  25%,
+  70% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(26px);
+    opacity: 0;
+  }
+}
+.cue-dot {
+  animation: cue-travel 2.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* WhatsApp bubble halo */
+@keyframes soft-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.4;
+  }
+  70%,
+  100% {
+    transform: scale(1.85);
+    opacity: 0;
+  }
+}
+.soft-ping {
+  animation: soft-ping 4.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* thin sage scrollbar (desktop) */
+@media (pointer: fine) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(62, 82, 55, 0.35) transparent;
+  }
+  html::-webkit-scrollbar {
+    width: 10px;
+  }
+  html::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  html::-webkit-scrollbar-thumb {
+    background: rgba(62, 82, 55, 0.28);
+    border: 3px solid var(--cream);
+    border-radius: 999px;
+  }
+  html::-webkit-scrollbar-thumb:hover {
+    background: rgba(62, 82, 55, 0.5);
+  }
+}
+
 /* marquee */
 @keyframes marquee {
   from {

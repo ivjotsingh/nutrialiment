@@ -12,6 +12,9 @@ import Footer from "./components/Footer";
 import WhatsAppBubble from "./components/WhatsAppBubble";
 import { LegalProvider } from "./components/Legal";
 import { useLenis } from "./hooks/useLenis";
+import { Cursor } from "./components/motion/Cursor";
+import { ScrollProgress } from "./components/motion/ScrollProgress";
+import { SproutProgress } from "./components/motion/SproutProgress";
 
 export default function App() {
   useLenis();
@@ -36,6 +39,9 @@ export default function App() {
           </main>
           <Footer />
           <WhatsAppBubble />
+          <ScrollProgress />
+          <SproutProgress />
+          <Cursor />
         </div>
       </LegalProvider>
     </MotionConfig>
