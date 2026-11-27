@@ -27,6 +27,19 @@ export function startScroll() {
   document.body.style.overflow = "";
 }
 
+export function scrollToTop() {
+  if (activeLenis) {
+    activeLenis.scrollTo(0, { duration: 1.15 });
+    return;
+  }
+  window.scrollTo({
+    top: 0,
+    behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ? "auto"
+      : "smooth",
+  });
+}
+
 export function useLenis() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
