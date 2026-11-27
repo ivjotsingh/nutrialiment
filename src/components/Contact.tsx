@@ -1,7 +1,8 @@
 import { useState } from "react";
 import type { FormEvent } from "react";
-import { ArrowUpRight, ChevronDown, Instagram, Mail, MessageCircle, Phone } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Instagram, Mail, MessageCircle } from "lucide-react";
 import { Reveal } from "./Reveal";
+import { useLegal } from "./legal-context";
 import { waLink, INSTAGRAM_URL, EMAIL_ADDRESS, EMAIL_URL } from "../lib/constants";
 
 const GOALS = [
@@ -42,6 +43,9 @@ const CONTACTS = [
 
 export default function Contact() {
   const [form, setForm] = useState({ name: "", phone: "", email: "", goal: "", message: "" });
+  const [sentHref, setSentHref] = useState<string | null>(null);
+  const { openLegal } = useLegal();
+  const [emailUser, emailDomain] = EMAIL_ADDRESS.split("@");
 
   const onSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -55,7 +59,9 @@ export default function Contact() {
     ]
       .filter(Boolean)
       .join("\n");
-    window.open(waLink(text), "_blank", "noopener,noreferrer");
+    const href = waLink(text);
+    window.open(href, "_blank", "noopener,noreferrer");
+    setSentHref(href);
   };
 
   const inputCls =
@@ -94,8 +100,15 @@ export default function Contact() {
                       <c.icon size={19} strokeWidth={1.8} />
                     </span>
                     <span className="min-w-0">
-                      <span className="block text-[15px] font-bold text-ink">
-                        {c.title}
+                      <span className="block break-words text-[15px] font-bold leading-snug text-ink">
+                        {c.testid === "contact-email" ? (
+                          <>
+                            {emailUser}@<wbr />
+                            {emailDomain}
+                          </>
+                        ) : (
+                          c.title
+                        )}
                       </span>
                       <span className="mt-0.5 block text-[13px] text-faint">
                         {c.sub}
@@ -145,8 +158,8 @@ export default function Contact() {
                     inputMode="tel"
                     type="tel"
                     required
-                    pattern="^\+[1-9]\d{1,14}(?:[ -]\d+)*$"
-                    title="Enter a valid phone number with country code, e.g. +91 98765 43210"
+                    pattern="^\+?[0-9][0-9\s\-\(\)]{7,18}$"
+                    title="Enter a valid phone number, with or without country code, e.g. +91 98765 43210"
                     data-testid="form-phone-input"
                     value={form.phone}
                     onChange={(e) => setForm({ ...form, phone: e.target.value })}
@@ -186,7 +199,8 @@ export default function Contact() {
                     data-testid="form-goal-select"
                     value={form.goal}
                     onChange={(e) => setForm({ ...form, goal: e.target.value })}
-                    className={`${inputCls} pr-11 ${form.goal ? "" : "text-[#a3a89d]"}`}
+                    className={`${inputCls} pr-11`}
+                    style={form.goal ? undefined : { color: "#697466" }}
                   >
                     <option value="" disabled>
                       Select a goal
@@ -228,8 +242,38 @@ export default function Contact() {
                 Send on WhatsApp
                 <ArrowUpRight size={17} strokeWidth={2} />
               </button>
-              <p className="mt-4 text-center text-[12px] text-faint">
-                Your details stay private. No spam, ever.
+
+              {sentHref && (
+                <p
+                  role="status"
+                  aria-live="polite"
+                  data-testid="form-sent-status"
+                  className="mt-4 rounded-xl border border-forest/10 bg-sagebg/60 px-4 py-3 text-center text-[13px] leading-relaxed text-soft"
+                >
+                  WhatsApp should have opened in a new tab. If it didn’t,{" "}
+                  <a
+                    href={sentHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-semibold text-forest underline decoration-forest/30 underline-offset-2 hover:decoration-forest"
+                  >
+                    open your message
+                  </a>
+                  .
+                </p>
+              )}
+
+              <p className="mt-4 text-center text-[12px] leading-relaxed text-faint">
+                Your details are sent via WhatsApp and are not stored on this
+                site.{" "}
+                <button
+                  type="button"
+                  onClick={() => openLegal("privacy")}
+                  className="font-semibold text-forest underline decoration-forest/30 underline-offset-2 hover:decoration-forest"
+                >
+                  Privacy notice
+                </button>
+                .
               </p>
             </form>
           </Reveal>

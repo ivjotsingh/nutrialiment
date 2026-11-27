@@ -15,6 +15,11 @@ export default function WhatsAppBubble() {
   useEffect(() => {
     if (sessionStorage.getItem(SESSION_KEY)) return;
     const timer = window.setTimeout(() => {
+      // Don't cover the contact form or a CTA if the visitor has scrolled on.
+      if (window.scrollY > 480) {
+        sessionStorage.setItem(SESSION_KEY, "true");
+        return;
+      }
       setOpen(true);
       sessionStorage.setItem(SESSION_KEY, "true");
     }, 8000);
@@ -48,7 +53,7 @@ export default function WhatsAppBubble() {
             >
               <span className="relative shrink-0">
                 <img
-                  src="/assets/mansi-hero.jpg"
+                  src="/assets/mansi-avatar.jpg"
                   alt="Mansi"
                   width={64}
                   height={64}

@@ -12,7 +12,7 @@
 
 html {
   scroll-behavior: auto;
-  scroll-padding-top: 136px;
+  scroll-padding-top: 150px;
 }
 
 html.lenis,
@@ -90,6 +90,64 @@ textarea:focus-visible {
 
 .skip-link:focus {
   transform: translateY(0);
+}
+
+#main-content:focus {
+  outline: none;
+}
+
+/* legal dialog */
+.legal-dialog {
+  width: min(680px, calc(100vw - 2rem));
+  max-height: 85vh;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 22px;
+  background: #fdfcfa;
+  color: #182415;
+  box-shadow: 0 30px 80px -30px rgba(24, 36, 21, 0.55);
+  overflow: hidden;
+}
+
+.legal-dialog::backdrop {
+  background: rgba(24, 36, 21, 0.55);
+  backdrop-filter: blur(4px);
+}
+
+.legal-dialog[open] {
+  animation: dialog-in 280ms var(--ease-premium);
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.legal-copy h3 {
+  margin-top: 1.75rem;
+  margin-bottom: 0.5rem;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.legal-copy p + p {
+  margin-top: 0.75rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .legal-dialog[open] {
+    animation: none;
+  }
 }
 
 /* masked line reveal */

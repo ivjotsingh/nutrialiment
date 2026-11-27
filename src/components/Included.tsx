@@ -23,11 +23,22 @@ export default function Included() {
           {/* Photo card */}
           <Reveal testid="included-photo-card" className="h-full">
             <div className="relative h-full min-h-[420px] overflow-hidden rounded-[22px] border border-forest/10 shadow-[0_20px_48px_-32px_rgba(29,44,26,0.35)]">
-              <img
-                src="/assets/food-flatlay.jpg"
-                alt="Healthy food flat-lay — kale, banana, apple, walnuts and a water bottle"
-                className="absolute inset-0 h-full w-full object-cover object-[30%_50%] lg:object-center"
-              />
+              <picture className="contents">
+                <source
+                  type="image/webp"
+                  srcSet="/assets/food-flatlay-658.webp 658w, /assets/food-flatlay-1024.webp 1024w"
+                  sizes="(min-width: 1024px) 658px, 100vw"
+                />
+                <img
+                  src="/assets/food-flatlay.jpg"
+                  alt="Healthy food flat-lay — kale, banana, apple, walnuts and a water bottle"
+                  width={1024}
+                  height={890}
+                  loading="lazy"
+                  decoding="async"
+                  className="absolute inset-0 h-full w-full object-cover object-[30%_50%] lg:object-center"
+                />
+              </picture>
               <div className="absolute inset-0 bg-gradient-to-t from-cream via-cream/40 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-8 sm:p-10">
                 <span className="flex h-12 w-12 items-center justify-center rounded-full bg-forest text-cream">

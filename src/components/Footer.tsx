@@ -1,5 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import { Logo } from "./Logo";
+import { useLegal } from "./legal-context";
 import { waLink, INSTAGRAM_URL, EMAIL_ADDRESS, EMAIL_URL } from "../lib/constants";
 
 const NAV = [
@@ -20,6 +21,8 @@ const MARQUEE_ITEMS = [
 ];
 
 export default function Footer() {
+  const { openLegal } = useLegal();
+
   return (
     <footer data-testid="footer" className="grain relative overflow-hidden bg-forest">
       {/* marquee */}
@@ -64,7 +67,7 @@ export default function Footer() {
                   <a
                     href={l.href}
                     data-testid={`footer-nav-link-${l.label.toLowerCase().replace(/\s+/g, "-")}`}
-                    className="text-[15px] text-cream/70 transition-colors hover:text-cream"
+                    className="inline-flex min-h-6 items-center py-0.5 text-[15px] text-cream/70 transition-colors hover:text-cream"
                   >
                     {l.label}
                   </a>
@@ -86,7 +89,7 @@ export default function Footer() {
                   data-testid="footer-whatsapp-link"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-2 text-[15px] text-cream/70 transition-colors hover:text-cream"
+                  className="group inline-flex min-h-6 items-center gap-2 py-0.5 text-[15px] text-cream/70 transition-colors hover:text-cream"
                 >
                   WhatsApp · +91 99531 75709
                   <ArrowUpRight size={14} className="opacity-50 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -98,7 +101,7 @@ export default function Footer() {
                   data-testid="footer-instagram-link"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-2 text-[15px] text-cream/70 transition-colors hover:text-cream"
+                  className="group inline-flex min-h-6 items-center gap-2 py-0.5 text-[15px] text-cream/70 transition-colors hover:text-cream"
                 >
                   @nutrialiment.mansi
                   <ArrowUpRight size={14} className="opacity-50 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -108,7 +111,7 @@ export default function Footer() {
                 <a
                   href={EMAIL_URL}
                   data-testid="footer-email-link"
-                  className="group inline-flex items-center gap-2 text-[15px] text-cream/70 transition-colors hover:text-cream"
+                  className="group inline-flex min-h-6 items-center gap-2 py-0.5 text-[15px] text-cream/70 transition-colors hover:text-cream"
                 >
                   {EMAIL_ADDRESS}
                   <ArrowUpRight size={14} className="opacity-50 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -118,11 +121,34 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-16 flex flex-col items-start justify-between gap-4 border-t border-cream/10 pt-8 sm:flex-row sm:items-center">
+        <div className="mt-16 flex flex-col gap-4 border-t border-cream/10 pt-8 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-[13px] text-cream/50">
             © {new Date().getFullYear()} NutriAliment by Mansi. All rights
             reserved.
           </p>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px] text-cream/50">
+            <button
+              type="button"
+              onClick={() => openLegal("privacy")}
+              className="inline-flex min-h-6 items-center transition-colors hover:text-cream"
+            >
+              Privacy
+            </button>
+            <button
+              type="button"
+              onClick={() => openLegal("terms")}
+              className="inline-flex min-h-6 items-center transition-colors hover:text-cream"
+            >
+              Terms
+            </button>
+            <button
+              type="button"
+              onClick={() => openLegal("disclaimer")}
+              className="inline-flex min-h-6 items-center transition-colors hover:text-cream"
+            >
+              Medical disclaimer
+            </button>
+          </div>
           <p className="text-[13px] text-cream/50">
             Clinical &amp; Sports Nutritionist · New Delhi, India
           </p>

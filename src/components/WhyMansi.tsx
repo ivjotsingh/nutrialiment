@@ -11,12 +11,21 @@ const QUALIFICATIONS = [
   "TTC Yoga, certified by Yoga Alliance USA",
 ];
 
-const ASSOCIATIONS = [
-  { img: "/assets/logo-fortis.png", alt: "Fortis", sub: "Clinical Nutritionist" },
-  { img: "/assets/logo-fitnessfirst.svg", alt: "Fitness First", sub: "Sports Nutrition" },
+type Association = {
+  img: string | null;
+  alt: string;
+  sub: string;
+  width?: number;
+  height?: number;
+  textMark?: boolean;
+};
+
+const ASSOCIATIONS: Association[] = [
+  { img: "/assets/logo-fortis.png", alt: "Fortis", sub: "Clinical Nutritionist", width: 256, height: 96 },
+  { img: "/assets/logo-fitnessfirst.svg", alt: "Fitness First", sub: "Sports Nutrition", width: 164, height: 33 },
   { img: null, alt: "IHM PUSA — New Delhi", sub: "Postgraduate, Dietetics", textMark: true },
-  { img: "/assets/logo-yogaalliance.png", alt: "Yoga Alliance", sub: "TTC Yoga Certified" },
-  { img: "/assets/logo-ace.png", alt: "ACE logo", sub: "ACE USA Certified, Sports Nutrition" },
+  { img: "/assets/logo-yogaalliance.png", alt: "Yoga Alliance", sub: "TTC Yoga Certified", width: 501, height: 155 },
+  { img: "/assets/logo-ace.png", alt: "ACE logo", sub: "ACE USA Certified, Sports Nutrition", width: 152, height: 152 },
 ];
 
 // Keeps the 2-up grid's hairlines correct for an odd number of tiles: the
@@ -87,7 +96,10 @@ export default function WhyMansi() {
                       <img
                         src={a.img!}
                         alt={a.alt}
+                        width={a.width}
+                        height={a.height}
                         loading="lazy"
+                        decoding="async"
                         className="h-12 w-auto max-w-[150px] object-contain"
                       />
                     )}
@@ -97,6 +109,10 @@ export default function WhyMansi() {
                   </div>
                 ))}
               </div>
+              <p className="mt-4 max-w-[430px] text-[11px] leading-relaxed text-faint">
+                Logos belong to their respective organisations and indicate
+                Mansi's prior roles or certifications.
+              </p>
             </Reveal>
           </div>
 

@@ -49,8 +49,15 @@ and `public/sitemap.xml` if the final domain differs.
   WhatsApp with a pre-filled booking message (see `BOOK_LINK` in `src/lib/constants.ts`).
 - WhatsApp, Instagram, and email actions use normal external links.
 - The contact form opens WhatsApp with the visitor's details and stores nothing locally.
+- Privacy, terms and medical-disclaimer content are shown in accessible dialogs from
+  the footer and contact form; there are no server routes to configure.
 
 ## Replacing the portrait
 
 Swap `public/assets/mansi-hero.jpg` with Mansi's original photo (keep the same
-file name, ideally a portrait crop around 880×1170 px) and redeploy.
+file name, ideally a portrait crop around 880×1170 px), then regenerate the WebP
+derivatives used by the responsive `<picture>` element:
+`mansi-hero-620.webp`, `mansi-hero-880.webp` and `mansi-avatar.jpg`. Also refresh
+`public/assets/og-image.jpg` so social previews match the new portrait, and
+redeploy. If the WebP files are not regenerated, the site will keep serving the
+previous portrait (the JPG is only the fallback for browsers without WebP).

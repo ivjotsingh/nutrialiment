@@ -61,7 +61,7 @@ export default function Services() {
     >
       <div className="mx-auto max-w-[1480px] px-6 py-24 lg:px-12 lg:py-32">
         <Reveal className="text-center">
-          <p className="eyebrow text-sage">Where we can help</p>
+          <p className="eyebrow text-cream/70">Where we can help</p>
           <h2 className="mx-auto mt-6 max-w-[700px] font-serif text-[42px] font-light leading-[1.15] text-cream sm:text-[54px]">
             What would you like to{" "}
             <span className="italic text-sage">improve?</span>

@@ -37,7 +37,7 @@ export default function Hero() {
 
             <h1
               data-testid="hero-heading"
-              className="mt-8 font-serif text-[54px] font-light leading-[1.05] text-ink sm:text-[68px] lg:text-[84px]"
+              className="mt-8 font-serif text-[40px] font-light leading-[1.04] text-ink sm:text-[54px] md:text-[68px] lg:text-[84px]"
             >
               <MaskedLines
                 baseDelay={0.35}
@@ -73,7 +73,7 @@ export default function Hero() {
               href={BOOK_LINK}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-10 inline-flex items-center gap-3 rounded-full bg-forest px-9 py-[19px] text-[15px] font-semibold text-cream transition-colors duration-300 hover:bg-pine"
+              className="mt-10 inline-flex items-center gap-3 whitespace-nowrap rounded-full bg-forest px-7 py-[18px] text-[14px] font-semibold text-cream transition-colors duration-300 hover:bg-pine sm:px-9 sm:py-[19px] sm:text-[15px]"
             >
               Book a free consultation
               <ArrowRight size={17} strokeWidth={2} />
@@ -116,18 +116,25 @@ export default function Hero() {
                 transition={{ duration: 1.3, delay: 0.45, ease: EASE }}
                 className="relative overflow-hidden rounded-b-[28px] rounded-t-[999px] bg-parch"
               >
-                <motion.img
-                  src="/assets/mansi-hero.jpg"
-                  alt="Mansi Chadha, Clinical & Sports Nutritionist"
-                  data-testid="hero-portrait"
-                  fetchPriority="high"
-                  width={880}
-                  height={1169}
-                  initial={shouldReduceMotion ? false : { scale: 1.08 }}
-                  animate={{ scale: 1 }}
-                  transition={{ duration: 1.6, delay: 0.45, ease: EASE }}
-                  className="aspect-[7/9] w-full object-cover object-[50%_15%] lg:aspect-auto lg:h-[min(78vh,780px)]"
-                />
+                <picture className="block">
+                  <source
+                    type="image/webp"
+                    srcSet="/assets/mansi-hero-620.webp 620w, /assets/mansi-hero-880.webp 880w"
+                    sizes="(min-width: 1024px) 620px, 100vw"
+                  />
+                  <motion.img
+                    src="/assets/mansi-hero.jpg"
+                    alt="Mansi Chadha, Clinical & Sports Nutritionist"
+                    data-testid="hero-portrait"
+                    fetchPriority="high"
+                    width={880}
+                    height={1169}
+                    initial={shouldReduceMotion ? false : { scale: 1.08 }}
+                    animate={{ scale: 1 }}
+                    transition={{ duration: 1.6, delay: 0.45, ease: EASE }}
+                    className="aspect-[7/9] w-full object-cover object-[50%_15%] lg:aspect-auto lg:h-[min(78vh,780px)]"
+                  />
+                </picture>
               </motion.div>
 
               {/* Credential card */}

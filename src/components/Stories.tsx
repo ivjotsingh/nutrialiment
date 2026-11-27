@@ -87,7 +87,8 @@ export default function Stories() {
             Real people. <span className="italic text-sage">Thoughtful care.</span>
           </h2>
           <p className="mt-5 text-[16px] text-cream/60">
-            Feedback shared during Mansi's earlier professional work.
+            Feedback shared during Mansi's earlier professional work. Individual
+            results vary and are not guaranteed.
           </p>
         </Reveal>
 

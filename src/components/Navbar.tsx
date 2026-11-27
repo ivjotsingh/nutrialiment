@@ -1,8 +1,9 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, Mail, Menu, MessageCircle, Phone, X } from "lucide-react";
 import { Logo } from "./Logo";
 import { BOOK_LINK, EMAIL_ADDRESS, EMAIL_URL, PHONE_URL, waLink } from "../lib/constants";
+import { startScroll, stopScroll } from "../hooks/useLenis";
 
 const WHATSAPP_URL = waLink("Hi Mansi, I'd like to know more about your nutrition programme.");
 
@@ -17,7 +18,15 @@ const LINKS = [
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
   const shouldReduceMotion = useReducedMotion();
+
+  const closeMenu = useCallback((restoreFocus = false) => {
+    setOpen(false);
+    if (restoreFocus) {
+      window.setTimeout(() => toggleRef.current?.focus(), 0);
+    }
+  }, []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -26,14 +35,82 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // Keep native anchor jumps clear of the fixed header at every breakpoint.
+  useEffect(() => {
+    const header = document.querySelector<HTMLElement>('[data-testid="navbar"]');
+    const banner = header?.querySelector<HTMLElement>('[data-testid="contact-banner"]');
+    const bar = header?.querySelector<HTMLElement>('[data-testid="navbar-main"]');
+    if (!header || !banner || !bar) return;
+
+    const updateOffset = () => {
+      // Exclude the expanding mobile menu from the measurement.
+      const chromeHeight =
+        banner.getBoundingClientRect().height + bar.getBoundingClientRect().height;
+      document.documentElement.style.scrollPaddingTop = `${Math.ceil(
+        chromeHeight + 12,
+      )}px`;
+    };
+    updateOffset();
+
+    const observer = new ResizeObserver(updateOffset);
+    observer.observe(banner);
+    observer.observe(bar);
+    window.addEventListener("resize", updateOffset);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", updateOffset);
+    };
+  }, []);
+
+  // Lock the page, move focus into the menu and trap Tab while it is open.
   useEffect(() => {
     if (!open) return;
-    const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
+
+    stopScroll();
+    const menu = document.getElementById("mobile-navigation");
+    const focusables = menu
+      ? Array.from(
+          menu.querySelectorAll<HTMLElement>('a[href], button:not([disabled])'),
+        )
+      : [];
+    const focusTimer = window.setTimeout(() => focusables[0]?.focus(), 60);
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closeMenu(true);
+        return;
+      }
+      if (event.key !== "Tab" || focusables.length === 0) return;
+
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
     };
-    window.addEventListener("keydown", closeOnEscape);
-    return () => window.removeEventListener("keydown", closeOnEscape);
-  }, [open]);
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      window.clearTimeout(focusTimer);
+      window.removeEventListener("keydown", onKeyDown);
+      startScroll();
+    };
+  }, [open, closeMenu]);
+
+  // Close the mobile menu if the layout switches to desktop.
+  useEffect(() => {
+    const media = window.matchMedia("(min-width: 1024px)");
+    const onChange = (event: MediaQueryListEvent) => {
+      if (event.matches) setOpen(false);
+    };
+    media.addEventListener("change", onChange);
+    return () => media.removeEventListener("change", onChange);
+  }, []);
 
   return (
     <motion.header
@@ -51,11 +128,11 @@ export default function Navbar() {
         data-testid="contact-banner"
         className="border-b border-cream/10 bg-forest text-cream"
       >
-        <div className="mx-auto flex min-h-10 max-w-[1480px] flex-wrap items-center justify-center gap-x-7 gap-y-1 px-4 py-2 text-[11px] font-medium tracking-[0.01em] sm:text-[12px] lg:justify-between lg:px-12">
+        <div className="mx-auto flex min-h-10 max-w-[1480px] flex-wrap items-center justify-center gap-x-7 gap-y-0.5 px-4 py-2 text-[11px] font-medium tracking-[0.01em] sm:text-[12px] lg:justify-between lg:px-12">
           <a
             href={PHONE_URL}
             data-testid="banner-phone-link"
-            className="inline-flex items-center gap-2 text-cream/85 transition-colors hover:text-cream"
+            className="inline-flex min-h-6 items-center gap-2 text-cream/85 transition-colors hover:text-cream"
           >
             <Phone size={13} className="text-sage" />
             +91 99531 75709
@@ -65,7 +142,7 @@ export default function Navbar() {
             data-testid="banner-whatsapp-link"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-cream/85 transition-colors hover:text-cream"
+            className="inline-flex min-h-6 items-center gap-2 text-cream/85 transition-colors hover:text-cream"
           >
             <MessageCircle size={14} className="text-sage" />
             WhatsApp
@@ -73,14 +150,17 @@ export default function Navbar() {
           <a
             href={EMAIL_URL}
             data-testid="banner-email-link"
-            className="inline-flex items-center gap-2 text-cream/85 transition-colors hover:text-cream"
+            className="hidden min-h-6 items-center gap-2 text-cream/85 transition-colors hover:text-cream sm:inline-flex"
           >
             <Mail size={14} className="text-sage" />
             {EMAIL_ADDRESS}
           </a>
         </div>
       </div>
-      <div className="mx-auto flex h-[84px] max-w-[1480px] items-center justify-between px-6 lg:px-12">
+      <div
+        data-testid="navbar-main"
+        className="mx-auto flex h-[84px] max-w-[1480px] items-center justify-between px-6 lg:px-12"
+      >
         <Logo testid="navbar-brand-logo" />
 
         <nav
@@ -93,7 +173,7 @@ export default function Navbar() {
               key={l.href}
               href={l.href}
               data-testid={`nav-link-${l.label.toLowerCase().replace(/\s+/g, "-")}`}
-              className="group relative text-[15px] font-medium text-soft transition-colors duration-300 hover:text-ink"
+              className="group relative py-1 text-[15px] font-medium text-soft transition-colors duration-300 hover:text-ink"
             >
               {l.label}
               <span className="absolute -bottom-1 left-0 h-px w-0 bg-forest transition-[width] duration-300 group-hover:w-full" />
@@ -115,8 +195,9 @@ export default function Navbar() {
             <ArrowRight size={16} strokeWidth={2} />
           </motion.a>
           <button
+            ref={toggleRef}
             data-testid="mobile-menu-toggle"
-            onClick={() => setOpen(!open)}
+            onClick={() => (open ? closeMenu(true) : setOpen(true))}
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             aria-controls="mobile-navigation"
@@ -139,13 +220,13 @@ export default function Navbar() {
             className="overflow-hidden border-t border-forest/10 bg-cream lg:hidden"
             aria-label="Mobile"
           >
-            <div className="flex flex-col gap-1 px-6 py-6">
+            <div className="flex max-h-[calc(100dvh-10rem)] flex-col gap-1 overflow-y-auto px-6 py-6">
               {LINKS.map((l) => (
                 <a
                   key={l.href}
                   href={l.href}
                   data-testid={`mobile-nav-link-${l.label.toLowerCase().replace(/\s+/g, "-")}`}
-                  onClick={() => setOpen(false)}
+                  onClick={() => closeMenu(true)}
                   className="rounded-xl px-3 py-3 font-serif text-2xl text-ink transition-colors hover:bg-sagebg"
                 >
                   {l.label}

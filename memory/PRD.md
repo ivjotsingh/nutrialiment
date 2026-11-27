@@ -14,7 +14,7 @@ optimized for performance/accessibility/mobile, `npm run build` → deployable `
 - Contact form: opens WhatsApp chat to +91 99531 75709 with prefilled details, no backend
 - Credential logos: pulled real official logos from the web per user instruction
 - Calendly event: https://calendly.com/mansichadha96/30min — superseded 2026-11-27 (Calendly removed; Book CTAs open WhatsApp)
-- Mansi chat prompt: auto-opens after 5 seconds and appears once per browser-tab visit
+- Mansi chat prompt: auto-opens after 8 seconds, once per browser-tab visit, and only while the visitor is near the top of the page
 
 ## Architecture
 - Repository root — standalone Vite + React 19 + TypeScript + Tailwind app (no Emergent runtime dependency)
