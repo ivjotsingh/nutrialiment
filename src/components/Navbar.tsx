@@ -4,6 +4,7 @@ import { ArrowRight, Mail, Menu, MessageCircle, Phone, X } from "lucide-react";
 import { Logo } from "./Logo";
 import { BOOK_LINK, EMAIL_ADDRESS, EMAIL_URL, PHONE_URL, waLink } from "../lib/constants";
 import { startScroll, stopScroll } from "../hooks/useLenis";
+import { Magnetic } from "./motion/Magnetic";
 
 const WHATSAPP_URL = waLink("Hi Mansi, I'd like to know more about your nutrition programme.");
 
@@ -126,9 +127,11 @@ export default function Navbar() {
     >
       <div
         data-testid="contact-banner"
-        className="border-b border-cream/10 bg-forest text-cream"
+        className={`overflow-hidden border-b border-cream/10 bg-forest text-cream transition-[max-height,opacity] duration-500 ${
+          scrolled ? "max-h-0 opacity-0" : "max-h-12 opacity-100"
+        }`}
       >
-        <div className="mx-auto flex min-h-10 max-w-[1480px] flex-wrap items-center justify-center gap-x-7 gap-y-0.5 px-4 py-2 text-[11px] font-medium tracking-[0.01em] sm:text-[12px] lg:justify-between lg:px-12">
+        <div className="mx-auto flex h-10 max-w-[1480px] flex-wrap items-center justify-center gap-x-7 gap-y-0.5 px-4 text-[11px] font-medium tracking-[0.01em] sm:text-[12px] lg:justify-between lg:px-12">
           <a
             href={PHONE_URL}
             data-testid="banner-phone-link"
@@ -165,7 +168,7 @@ export default function Navbar() {
 
         <nav
           data-testid="nav-links"
-          className="hidden items-center gap-9 lg:flex"
+          className="hidden items-center gap-6 lg:flex xl:gap-9"
           aria-label="Primary"
         >
           {LINKS.map((l) => (
@@ -182,18 +185,24 @@ export default function Navbar() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <motion.a
-            data-testid="nav-book-consultation-button"
-            href={BOOK_LINK}
-            target="_blank"
-            rel="noopener noreferrer"
-            whileHover={shouldReduceMotion ? undefined : { scale: 1.02 }}
-            whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
-            className="hidden items-center gap-2.5 rounded-full bg-forest px-6 py-3.5 text-[14px] font-semibold text-cream transition-colors duration-300 hover:bg-pine sm:inline-flex"
-          >
-            Book consultation
-            <ArrowRight size={16} strokeWidth={2} />
-          </motion.a>
+          <Magnetic className="hidden sm:inline-block">
+            <motion.a
+              data-testid="nav-book-consultation-button"
+              href={BOOK_LINK}
+              target="_blank"
+              rel="noopener noreferrer"
+              whileHover={shouldReduceMotion ? undefined : { scale: 1.02 }}
+              whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
+              className="group inline-flex items-center gap-2.5 rounded-full bg-forest px-6 py-3.5 text-[14px] font-semibold text-cream transition-colors duration-300 hover:bg-pine"
+            >
+              Book consultation
+              <ArrowRight
+                size={16}
+                strokeWidth={2}
+                className="transition-transform duration-300 group-hover:translate-x-0.5"
+              />
+            </motion.a>
+          </Magnetic>
           <button
             ref={toggleRef}
             data-testid="mobile-menu-toggle"
@@ -221,16 +230,19 @@ export default function Navbar() {
             aria-label="Mobile"
           >
             <div className="flex max-h-[calc(100dvh-10rem)] flex-col gap-1 overflow-y-auto px-6 py-6">
-              {LINKS.map((l) => (
-                <a
+              {LINKS.map((l, i) => (
+                <motion.a
                   key={l.href}
                   href={l.href}
                   data-testid={`mobile-nav-link-${l.label.toLowerCase().replace(/\s+/g, "-")}`}
                   onClick={() => closeMenu(true)}
+                  initial={shouldReduceMotion ? false : { opacity: 0, x: -14 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.4, delay: 0.05 + i * 0.05, ease: [0.22, 1, 0.36, 1] }}
                   className="rounded-xl px-3 py-3 font-serif text-2xl text-ink transition-colors hover:bg-sagebg"
                 >
                   {l.label}
-                </a>
+                </motion.a>
               ))}
               <a
                 href={BOOK_LINK}

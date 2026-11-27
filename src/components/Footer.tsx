@@ -1,3 +1,11 @@
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+  useVelocity,
+} from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { Logo } from "./Logo";
 import { useLegal } from "./legal-context";
@@ -22,12 +30,24 @@ const MARQUEE_ITEMS = [
 
 export default function Footer() {
   const { openLegal } = useLegal();
+  const reduce = useReducedMotion();
+
+  const { scrollY } = useScroll();
+  const velocity = useVelocity(scrollY);
+  const skew = useTransform(velocity, [-2400, 0, 2400], [2.4, 0, -2.4], {
+    clamp: true,
+  });
+  const skewX = useSpring(skew, { stiffness: 80, damping: 24, mass: 0.6 });
 
   return (
     <footer data-testid="footer" className="grain relative overflow-hidden bg-forest">
       {/* marquee */}
-      <div className="border-b border-cream/10 py-7" aria-hidden="true">
-        <div className="animate-marquee flex w-max items-center gap-10">
+      <motion.div
+        style={reduce ? undefined : { skewX }}
+        className="group border-b border-cream/10 py-7"
+        aria-hidden="true"
+      >
+        <div className="animate-marquee flex w-max items-center gap-10 group-hover:[animation-play-state:paused]">
           {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, i) => (
             <span key={i} className="flex items-center gap-10">
               <span className="whitespace-nowrap font-serif text-[26px] font-light italic text-sage">
@@ -46,12 +66,12 @@ export default function Footer() {
             </span>
           ))}
         </div>
-      </div>
+      </motion.div>
 
       <div className="mx-auto max-w-[1480px] px-6 py-16 lg:px-12 lg:py-20">
         <div className="grid grid-cols-1 gap-12 md:grid-cols-12">
           <div className="md:col-span-5">
-            <Logo light testid="footer-brand-logo" />
+            <Logo light testid="footer-brand-logo" play="view" />
             <p className="mt-6 max-w-[340px] font-serif text-[24px] font-light italic leading-[1.4] text-cream/80">
               The science of nourishment through food.
             </p>

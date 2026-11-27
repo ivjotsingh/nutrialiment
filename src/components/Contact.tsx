@@ -1,9 +1,13 @@
 import { useState } from "react";
 import type { FormEvent } from "react";
 import { ArrowUpRight, ChevronDown, Instagram, Mail, MessageCircle } from "lucide-react";
+import { motion } from "framer-motion";
 import { Reveal } from "./Reveal";
 import { useLegal } from "./legal-context";
 import { waLink, INSTAGRAM_URL, EMAIL_ADDRESS, EMAIL_URL } from "../lib/constants";
+import { WordReveal } from "./motion/WordReveal";
+import { Magnetic } from "./motion/Magnetic";
+import { Sprig } from "./motion/Botanical";
 
 const GOALS = [
   "Weight management",
@@ -70,16 +74,33 @@ export default function Contact() {
     "mb-2 block text-[10px] font-bold uppercase tracking-[0.22em] text-faint";
 
   return (
-    <section id="contact" data-testid="contact-section" className="bg-cream">
-      <div className="mx-auto max-w-[1480px] px-6 py-24 lg:px-12 lg:py-32">
+    <section
+      id="contact"
+      data-testid="contact-section"
+      className="relative overflow-hidden bg-cream"
+    >
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        <div className="absolute -left-[16%] top-[8%] h-[560px] w-[560px] rounded-full bg-[radial-gradient(circle_at_center,rgba(139,156,131,0.16),transparent_68%)]" />
+        <Sprig
+          variant="wide"
+          className="absolute -left-16 bottom-4 hidden w-[300px] rotate-[4deg] text-moss/15 lg:block"
+        />
+      </div>
+
+      <div className="relative mx-auto max-w-[1480px] px-6 py-24 lg:px-12 lg:py-32">
         <div className="grid grid-cols-1 gap-16 lg:grid-cols-2">
           <div>
             <Reveal>
               <p className="eyebrow text-faint">Ready to begin?</p>
-              <h2 className="mt-6 font-serif text-[46px] font-light leading-[1.1] text-ink sm:text-[58px]">
-                Let's talk about{" "}
-                <span className="italic text-moss">your plate.</span>
-              </h2>
+            </Reveal>
+            <WordReveal
+              as="h2"
+              className="mt-6 font-serif text-[46px] font-light leading-[1.1] text-ink sm:text-[58px]"
+            >
+              Let's talk about{" "}
+              <span className="italic text-moss">your plate.</span>
+            </WordReveal>
+            <Reveal delay={0.12}>
               <p className="mt-6 max-w-[420px] text-[17px] leading-[1.7] text-soft">
                 Share a few details and Mansi will get back to you within 24
                 hours. No obligation.
@@ -234,20 +255,29 @@ export default function Contact() {
                 />
               </div>
 
-              <button
-                type="submit"
-                data-testid="form-submit-button"
-                className="mt-7 flex w-full items-center justify-center gap-2.5 rounded-full bg-forest px-8 py-[18px] text-[15px] font-semibold text-cream transition-colors duration-300 hover:bg-pine"
-              >
-                Send on WhatsApp
-                <ArrowUpRight size={17} strokeWidth={2} />
-              </button>
+              <Magnetic className="mt-7 w-full" max={3} strength={0.12}>
+                <button
+                  type="submit"
+                  data-testid="form-submit-button"
+                  className="group flex w-full items-center justify-center gap-2.5 rounded-full bg-forest px-8 py-[18px] text-[15px] font-semibold text-cream transition-colors duration-300 hover:bg-pine"
+                >
+                  Send on WhatsApp
+                  <ArrowUpRight
+                    size={17}
+                    strokeWidth={2}
+                    className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                  />
+                </button>
+              </Magnetic>
 
               {sentHref && (
-                <p
+                <motion.p
                   role="status"
                   aria-live="polite"
                   data-testid="form-sent-status"
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
                   className="mt-4 rounded-xl border border-forest/10 bg-sagebg/60 px-4 py-3 text-center text-[13px] leading-relaxed text-soft"
                 >
                   WhatsApp should have opened in a new tab. If it didn’t,{" "}
@@ -260,7 +290,7 @@ export default function Contact() {
                     open your message
                   </a>
                   .
-                </p>
+                </motion.p>
               )}
 
               <p className="mt-4 text-center text-[12px] leading-relaxed text-faint">

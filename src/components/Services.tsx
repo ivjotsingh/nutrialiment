@@ -10,6 +10,8 @@ import {
 import { Reveal } from "./Reveal";
 import { motion, useReducedMotion } from "framer-motion";
 import { waLink } from "../lib/constants";
+import { WordReveal } from "./motion/WordReveal";
+import { TiltCard } from "./motion/TiltCard";
 
 const SERVICES = [
   {
@@ -57,60 +59,78 @@ export default function Services() {
     <section
       id="where-we-help"
       data-testid="services-section"
-      className="grain relative bg-pine"
+      className="grain relative overflow-hidden bg-pine"
     >
-      <div className="mx-auto max-w-[1480px] px-6 py-24 lg:px-12 lg:py-32">
-        <Reveal className="text-center">
-          <p className="eyebrow text-cream/70">Where we can help</p>
-          <h2 className="mx-auto mt-6 max-w-[700px] font-serif text-[42px] font-light leading-[1.15] text-cream sm:text-[54px]">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        <div className="absolute left-1/2 top-[-24%] h-[620px] w-[900px] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(139,156,131,0.2),transparent_66%)]" />
+      </div>
+
+      <div className="relative mx-auto max-w-[1480px] px-6 py-24 lg:px-12 lg:py-32">
+        <div className="text-center">
+          <Reveal>
+            <p className="eyebrow text-cream/70">Where we can help</p>
+          </Reveal>
+          <WordReveal
+            as="h2"
+            className="mx-auto mt-6 max-w-[700px] font-serif text-[42px] font-light leading-[1.15] text-cream sm:text-[54px]"
+          >
             What would you like to{" "}
             <span className="italic text-sage">improve?</span>
-          </h2>
-          <p className="mt-5 text-[16px] text-cream/60">
-            Tap any area to enquire directly on WhatsApp.
-          </p>
-        </Reveal>
+          </WordReveal>
+          <Reveal delay={0.12}>
+            <p className="mt-5 text-[16px] text-cream/60">
+              Tap any area to enquire directly on WhatsApp.
+            </p>
+          </Reveal>
+        </div>
 
         <div className="mt-16 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {SERVICES.map((s, i) => (
-            <Reveal key={s.title} delay={0.08 * i} testid={`service-card-${i}`}>
-              <motion.a
-                data-testid={`service-link-${i}`}
-                href={waLink(
-                  `Hi Mansi, I'd like to know more about ${s.title}.`
-                )}
-                target="_blank"
-                rel="noopener noreferrer"
-                whileHover={shouldReduceMotion ? undefined : { y: -4 }}
-                transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                className="group flex h-full flex-col rounded-[22px] border border-cream/10 bg-paper p-8 shadow-[0_12px_32px_-24px_rgba(8,18,7,0.3)] transition-[border-color,box-shadow] duration-300 hover:border-sage/40 hover:shadow-[0_26px_54px_-28px_rgba(8,18,7,0.42)]"
-              >
-                <div className="flex items-start justify-between">
-                  <span className="flex h-14 w-14 items-center justify-center rounded-full bg-sagebg text-moss">
-                    <s.icon size={24} strokeWidth={1.6} />
-                  </span>
-                  <ArrowUpRight
-                    size={18}
-                    className="text-faint transition-all duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-forest"
-                  />
-                </div>
-                <h3 className="mt-9 font-serif text-[26px] font-normal leading-[1.25] text-ink">
-                  {s.title}
-                </h3>
-                <p className="mt-3 text-[15px] leading-[1.65] text-soft">
-                  {s.desc}
-                </p>
-                <div className="mt-auto flex flex-wrap gap-2 pt-7">
-                  {s.tags.map((t) => (
-                    <span
-                      key={t}
-                      className="rounded-full bg-sagebg px-4 py-2 text-[12px] font-medium text-soft"
-                    >
-                      {t}
+            <Reveal
+              key={s.title}
+              delay={0.07 * i}
+              testid={`service-card-${i}`}
+              className="h-full"
+            >
+              <TiltCard className="h-full rounded-[22px]" max={5}>
+                <motion.a
+                  data-testid={`service-link-${i}`}
+                  href={waLink(
+                    `Hi Mansi, I'd like to know more about ${s.title}.`
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  whileHover={shouldReduceMotion ? undefined : { y: -4 }}
+                  transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                  className="group flex h-full flex-col rounded-[22px] border border-cream/10 bg-paper p-8 shadow-[0_12px_32px_-24px_rgba(8,18,7,0.3)] transition-[border-color,box-shadow,background-color] duration-500 hover:border-sage/40 hover:shadow-[0_26px_54px_-28px_rgba(8,18,7,0.42)]"
+                >
+                  <div className="flex items-start justify-between">
+                    <span className="flex h-14 w-14 items-center justify-center rounded-full bg-sagebg text-moss transition-[background-color,color,transform] duration-500 group-hover:-rotate-6 group-hover:bg-forest group-hover:text-cream">
+                      <s.icon size={24} strokeWidth={1.6} />
                     </span>
-                  ))}
-                </div>
-              </motion.a>
+                    <ArrowUpRight
+                      size={18}
+                      className="text-faint transition-all duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-forest"
+                    />
+                  </div>
+                  <h3 className="mt-9 font-serif text-[26px] font-normal leading-[1.25] text-ink">
+                    {s.title}
+                  </h3>
+                  <p className="mt-3 text-[15px] leading-[1.65] text-soft">
+                    {s.desc}
+                  </p>
+                  <div className="mt-auto flex flex-wrap gap-2 pt-7">
+                    {s.tags.map((t) => (
+                      <span
+                        key={t}
+                        className="rounded-full bg-sagebg px-4 py-2 text-[12px] font-medium text-soft transition-colors duration-500 group-hover:bg-sage/20"
+                      >
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+                </motion.a>
+              </TiltCard>
             </Reveal>
           ))}
         </div>

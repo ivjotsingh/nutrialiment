@@ -1,4 +1,6 @@
 import { Reveal } from "./Reveal";
+import { WordReveal } from "./motion/WordReveal";
+import { Sprig } from "./motion/Botanical";
 
 const FEATURED = [
   {
@@ -56,16 +58,19 @@ function QuoteCard({
   return (
     <div
       data-testid={testid}
-      className="flex h-full flex-col rounded-[22px] border border-sage/25 bg-pine/45 p-8 shadow-[0_18px_46px_-34px_rgba(0,0,0,0.5)] transition-[border-color,background-color,transform] duration-300 motion-safe:hover:-translate-y-1 hover:border-sage/45 hover:bg-pine/60 sm:p-10"
+      className="group relative flex h-full flex-col overflow-hidden rounded-[22px] border border-sage/25 bg-pine/45 p-8 shadow-[0_18px_46px_-34px_rgba(0,0,0,0.5)] transition-[border-color,background-color,transform] duration-300 motion-safe:hover:-translate-y-1 hover:border-sage/45 hover:bg-pine/60 sm:p-10"
     >
-      <span className="font-serif text-[34px] leading-none text-sage" aria-hidden="true">
+      <span
+        aria-hidden="true"
+        className="origin-top-left font-serif text-[38px] leading-none text-sage transition-transform duration-500 group-hover:scale-110"
+      >
         &#8221;
       </span>
       <p className="mt-5 font-serif text-[19px] font-light leading-[1.65] text-cream/90">
         {quote}
       </p>
       <div className="mt-auto flex items-center gap-4 pt-8">
-        <span className="h-px w-9 bg-sage/50" />
+        <span className="h-px w-9 bg-sage/50 transition-[width] duration-500 group-hover:w-14" />
         <div>
           <p className="text-[14px] font-bold text-cream">{name}</p>
           <p className="mt-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-cream/80">
@@ -79,14 +84,35 @@ function QuoteCard({
 
 export default function Stories() {
   return (
-    <section id="stories" data-testid="stories-section" className="grain relative bg-forest">
-      <div className="mx-auto max-w-[1480px] px-6 py-24 lg:px-12 lg:py-32">
+    <section
+      id="stories"
+      data-testid="stories-section"
+      className="grain relative overflow-hidden bg-forest"
+    >
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        <div className="absolute right-[-12%] top-[-10%] h-[560px] w-[560px] rounded-full bg-[radial-gradient(circle_at_center,rgba(139,156,131,0.14),transparent_68%)]" />
+        <span className="absolute right-2 top-24 hidden select-none font-serif text-[176px] italic leading-none text-cream/[0.03] xl:block">
+          stories
+        </span>
+        <Sprig
+          variant="wide"
+          className="absolute -left-14 bottom-24 hidden w-[280px] rotate-[6deg] text-sage/20 lg:block"
+        />
+      </div>
+
+      <div className="relative mx-auto max-w-[1480px] px-6 py-24 lg:px-12 lg:py-32">
         <Reveal>
           <p className="eyebrow text-sage">Their words</p>
-          <h2 className="mt-6 font-serif text-[42px] font-light text-cream sm:text-[54px]">
-            Real people. <span className="italic text-sage">Thoughtful care.</span>
-          </h2>
-          <p className="mt-5 text-[16px] text-cream/60">
+        </Reveal>
+        <WordReveal
+          as="h2"
+          className="mt-6 font-serif text-[42px] font-light text-cream sm:text-[54px]"
+        >
+          Real people.{" "}
+          <span className="italic text-sage">Thoughtful care.</span>
+        </WordReveal>
+        <Reveal delay={0.12}>
+          <p className="mt-5 max-w-[560px] text-[16px] text-cream/60">
             Feedback shared during Mansi's earlier professional work. Individual
             results vary and are not guaranteed.
           </p>
@@ -111,7 +137,7 @@ export default function Stories() {
 
         <div className="mt-24 grid grid-cols-1 gap-6 lg:grid-cols-2">
           {MORE.map((t, i) => (
-            <Reveal key={t.name} delay={0.08 * i}>
+            <Reveal key={t.name + t.tag} delay={0.08 * i}>
               <QuoteCard {...t} testid={`story-more-card-${i}`} />
             </Reveal>
           ))}

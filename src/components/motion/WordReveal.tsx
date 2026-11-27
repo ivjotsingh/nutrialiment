@@ -68,6 +68,7 @@ export function WordReveal({
   duration = 0.82,
   once = true,
   amount = 0.35,
+  testid,
 }: {
   children: ReactNode;
   as?: ElementType;
@@ -77,19 +78,24 @@ export function WordReveal({
   duration?: number;
   once?: boolean;
   amount?: number;
+  testid?: string;
 }) {
   const reduce = useReducedMotion();
   const Tag = as as ElementType;
 
   if (reduce) {
-    return <Tag className={className}>{children}</Tag>;
+    return (
+      <Tag className={className} data-testid={testid}>
+        {children}
+      </Tag>
+    );
   }
 
   const tokens = tokenize(children);
   let wordIndex = 0;
 
   return (
-    <Tag className={className}>
+    <Tag className={className} data-testid={testid}>
       {tokens.map((token, i) => {
         if (token.kind === "break") {
           return <br key={`br-${i}`} />;
@@ -99,12 +105,18 @@ export function WordReveal({
         return (
           <Fragment key={`word-${i}`}>
             {index > 0 && " "}
-            <span className="word-mask">
+            <motion.span
+              className="word-mask"
+              initial="hidden"
+              whileInView="show"
+              viewport={{ once, amount }}
+            >
               <motion.span
                 className="inline-block"
-                initial={{ y: "118%" }}
-                whileInView={{ y: "0%" }}
-                viewport={{ once, amount }}
+                variants={{
+                  hidden: { y: "118%" },
+                  show: { y: "0%" },
+                }}
                 transition={{
                   duration,
                   delay: delay + index * stagger,
@@ -113,7 +125,7 @@ export function WordReveal({
               >
                 {token.node}
               </motion.span>
-            </span>
+            </motion.span>
           </Fragment>
         );
       })}

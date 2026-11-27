@@ -198,25 +198,6 @@ textarea:focus-visible {
   animation-iteration-count: infinite;
 }
 
-/* hero scroll cue */
-@keyframes cue-travel {
-  0% {
-    transform: translateY(-4px);
-    opacity: 0;
-  }
-  25%,
-  70% {
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(26px);
-    opacity: 0;
-  }
-}
-.cue-dot {
-  animation: cue-travel 2.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-}
-
 /* WhatsApp bubble halo */
 @keyframes soft-ping {
   0% {

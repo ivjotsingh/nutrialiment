@@ -27,3 +27,5 @@ coverage/
 
 # Local test credentials
 memory/test_credentials.md
+# Local motion previews (not part of the site build)
+/preview/

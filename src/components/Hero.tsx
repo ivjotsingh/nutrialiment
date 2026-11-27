@@ -14,7 +14,8 @@ import { EASE } from "../lib/motion";
 import { Counter } from "./motion/Counter";
 import { Magnetic } from "./motion/Magnetic";
 import { RotatingSeal } from "./motion/RotatingSeal";
-import { FloatingLeaf, Sprig } from "./motion/Botanical";
+import { TiltCard } from "./motion/TiltCard";
+import { FloatingLeaf } from "./motion/Botanical";
 
 const CREDENTIALS = [
   "PG in Dietetics & Nutrition",
@@ -82,33 +83,15 @@ export default function Hero() {
           }}
         />
 
-        <Sprig
-          variant="tall"
-          play="mount"
-          delay={0.9}
-          className="absolute -left-8 bottom-[-30px] hidden w-[190px] text-sage/35 xl:block"
-        />
-        <Sprig
-          variant="wide"
-          play="mount"
-          delay={1.15}
-          className="absolute -right-10 top-[34%] hidden w-[260px] rotate-[-14deg] text-sage/30 lg:block"
-        />
-
         <FloatingLeaf
-          className="left-[47%] top-[15%] hidden h-6 w-6 text-moss/20 lg:block"
-          delay={0.4}
-          duration={12}
-        />
-        <FloatingLeaf
-          className="left-[3%] top-[52%] h-8 w-8 text-sage/30"
+          className="left-[4%] top-[58%] hidden h-8 w-8 text-sage/25 sm:block"
           delay={2.1}
           duration={14}
         />
         <FloatingLeaf
-          className="right-[4%] top-[11%] hidden h-7 w-7 text-sage/35 sm:block"
+          className="right-[3%] top-[19%] hidden h-8 w-8 text-sage/30 lg:block"
           delay={1.3}
-          duration={10}
+          duration={11}
         />
       </div>
 
@@ -131,7 +114,7 @@ export default function Hero() {
               />
               <p
                 data-testid="hero-eyebrow"
-                className="eyebrow text-soft"
+                className="eyebrow text-soft lg:text-[10px] lg:tracking-[0.32em] xl:text-[11px] xl:tracking-[0.42em]"
               >
                 Clinical &amp; Sports Nutritionist: Mansi Chadha
               </p>
@@ -139,7 +122,7 @@ export default function Hero() {
 
             <h1
               data-testid="hero-heading"
-              className="mt-7 font-serif text-[40px] font-light leading-[1.04] text-ink sm:text-[54px] md:text-[68px] lg:text-[84px]"
+              className="mt-7 font-serif text-[40px] font-light leading-[1.04] text-ink sm:text-[54px] md:text-[68px] lg:text-[70px] xl:text-[84px]"
             >
               <MaskedLines
                 baseDelay={0.35}
@@ -147,7 +130,30 @@ export default function Hero() {
                   <>Your Body Is</>,
                   <>Unique.</>,
                   <>
-                    <span className="italic text-moss">Your Nutrition</span>
+                    <span className="relative inline-block">
+                      <span className="italic text-moss">Your Nutrition</span>
+                      <motion.svg
+                        aria-hidden="true"
+                        viewBox="0 0 300 10"
+                        preserveAspectRatio="none"
+                        fill="none"
+                        className="absolute bottom-[0.02em] left-0 h-[0.1em] w-full"
+                        initial={shouldReduceMotion ? false : { opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        transition={{ duration: 0.4, delay: 1.35 }}
+                      >
+                        <motion.path
+                          d="M2 6C76 2 168 2 298 5"
+                          stroke="#8b9c83"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          vectorEffect="non-scaling-stroke"
+                          initial={shouldReduceMotion ? false : { pathLength: 0 }}
+                          animate={{ pathLength: 1 }}
+                          transition={{ duration: 1.1, delay: 1.45, ease: EASE }}
+                        />
+                      </motion.svg>
+                    </span>
                   </>,
                   <>Should Be Too.</>,
                 ]}
@@ -231,10 +237,15 @@ export default function Hero() {
 
           {/* Right column */}
           <div className="relative mt-8 lg:col-span-6 lg:mt-0">
-            <motion.div
-              style={shouldReduceMotion ? undefined : { y: portraitY }}
+            <TiltCard
+              max={3}
+              spotlight={false}
               className="relative ml-auto w-full max-w-[620px]"
             >
+              <motion.div
+                style={shouldReduceMotion ? undefined : { y: portraitY }}
+                className="relative"
+              >
               {/* Self-drawing arch outline */}
               <motion.div
                 aria-hidden="true"
@@ -245,6 +256,12 @@ export default function Hero() {
                 }
                 animate={{ clipPath: "inset(0% 0 0 0)", opacity: 1 }}
                 transition={{ duration: 1.9, delay: 0.5, ease: EASE }}
+                style={{
+                  maskImage:
+                    "linear-gradient(to bottom, #000 72%, transparent 97%)",
+                  WebkitMaskImage:
+                    "linear-gradient(to bottom, #000 72%, transparent 97%)",
+                }}
                 className="pointer-events-none absolute -inset-[15px] rounded-b-[40px] rounded-t-[999px] border border-sage/45"
               />
 
@@ -275,25 +292,16 @@ export default function Hero() {
                     animate={{ scale: 1.06 }}
                     transition={{ duration: 1.8, delay: 0.45, ease: EASE }}
                     style={
-                      shouldReduceMotion
-                        ? undefined
-                        : { y: imageY, skewY, scale: 1.06 }
+                      shouldReduceMotion ? undefined : { y: imageY, skewY }
                     }
                     className="aspect-[7/9] w-full object-cover object-[50%_15%] lg:aspect-auto lg:h-[min(78vh,780px)]"
                   />
                 </picture>
               </motion.div>
 
-              <Sprig
-                variant="sprout"
-                play="mount"
-                delay={1.55}
-                className="absolute -top-9 right-10 hidden w-14 rotate-[18deg] text-sage/70 sm:block"
-              />
-
               <RotatingSeal
-                size={126}
-                className="absolute -left-14 top-[26%] z-20 hidden xl:block"
+                size={132}
+                className="absolute -left-[76px] top-[23%] z-20 hidden xl:block"
               />
 
               {/* Credential card */}
@@ -302,7 +310,7 @@ export default function Hero() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.9, delay: 0.95, ease: EASE }}
                 data-testid="hero-credentials-card"
-                className="absolute bottom-4 left-3 right-3 rounded-2xl bg-forest p-5 text-cream shadow-[0_24px_60px_-16px_rgba(29,44,26,0.45)] sm:bottom-6 sm:left-[-42px] sm:right-auto sm:w-[400px] sm:p-7 lg:bottom-6 lg:left-[-64px]"
+                className="absolute bottom-4 left-3 right-3 rounded-2xl bg-forest p-5 text-cream shadow-[0_24px_60px_-16px_rgba(29,44,26,0.45)] sm:bottom-6 sm:left-[-16px] sm:right-auto sm:w-[400px] sm:p-7 lg:bottom-6 lg:left-[-42px] xl:left-[-64px]"
               >
                 <p className="font-serif text-[24px] italic text-cream">
                   Mansi Chadha
@@ -329,28 +337,11 @@ export default function Hero() {
                   ))}
                 </ul>
               </motion.div>
-            </motion.div>
+              </motion.div>
+            </TiltCard>
           </div>
         </div>
       </div>
-
-      {/* Scroll cue */}
-      <motion.a
-        href="#why-mansi"
-        data-testid="hero-scroll-indicator"
-        initial={shouldReduceMotion ? false : { opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.8, duration: 0.8 }}
-        className="group absolute bottom-5 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-3 lg:flex"
-        aria-label="Scroll down"
-      >
-        <span className="text-[9px] font-semibold uppercase tracking-[0.32em] text-faint transition-colors group-hover:text-ink">
-          Scroll
-        </span>
-        <span className="relative h-10 w-px overflow-hidden bg-forest/15">
-          <span className="cue-dot absolute left-1/2 top-0 h-3 w-px -translate-x-1/2 bg-moss" />
-        </span>
-      </motion.a>
     </section>
   );
 }

@@ -20,7 +20,7 @@ export function TiltCard({
   children: ReactNode;
   className?: string;
   max?: number;
-  spotlight?: string;
+  spotlight?: string | false;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
@@ -68,13 +68,15 @@ export function TiltCard({
       onPointerLeave={reset}
     >
       {children}
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-10 rounded-[inherit] opacity-0 transition-opacity duration-500 group-hover/tilt:opacity-100"
-        style={{
-          background: `radial-gradient(260px circle at var(--spot-x, 50%) var(--spot-y, 50%), ${spotlight}, transparent 72%)`,
-        }}
-      />
+      {spotlight && (
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-10 rounded-[inherit] opacity-0 transition-opacity duration-500 group-hover/tilt:opacity-100"
+          style={{
+            background: `radial-gradient(260px circle at var(--spot-x, 50%) var(--spot-y, 50%), ${spotlight}, transparent 72%)`,
+          }}
+        />
+      )}
     </motion.div>
   );
 }
