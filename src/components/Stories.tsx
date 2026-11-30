@@ -79,13 +79,13 @@ const TRANSFORMATIONS: Transformation[] = [
   {
     id: "weight-management",
     tag: "Weight management",
-    line: "11 kg down in 6 months.",
+    line: "11 kg down in 6 months — without crash diet.",
     meta: "Before / after",
     image: "/assets/stories/client-weight-management-11kg.jpg",
     webp: "/assets/stories/client-weight-management-11kg-900.webp",
     width: 899,
     height: 954,
-    alt: "Before and after photos of a client who lost eleven kilograms in six months",
+    alt: "Before and after photos of a client who lost eleven kilograms in six months without a crash diet",
   },
 ];
 
@@ -165,7 +165,7 @@ function VideoCard({
         <span className="absolute right-4 top-4 rounded-full bg-forest/70 px-2.5 py-1 text-[10px] font-semibold tracking-[0.12em] text-cream/80 backdrop-blur">
           {video.duration}
         </span>
-        <span className="absolute inset-0 flex items-center justify-center">
+        <span className="absolute inset-x-0 bottom-7 flex justify-center">
           <span className="flex h-16 w-16 items-center justify-center rounded-full border border-cream/40 bg-cream/10 text-cream backdrop-blur-md transition-all duration-500 group-hover:scale-110 group-hover:border-sage group-hover:bg-sage group-hover:text-forest">
             <Play size={22} className="ml-0.5 fill-current" />
           </span>
