@@ -40,7 +40,7 @@ export default function StickyMobileCTA() {
               data-testid="sticky-mobile-book"
               className="group inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-full bg-forest px-4 text-[13px] font-semibold text-cream transition-colors duration-300 hover:bg-pine active:scale-[0.99]"
             >
-              Book a free call
+              Book a free consultation
               <ArrowRight
                 size={15}
                 strokeWidth={2}

@@ -443,7 +443,7 @@ function DisclaimerContent() {
 
       <h3>2. No practitioner-client relationship</h3>
       <p>
-        Reading this site, sending an enquiry or booking a free call does not
+        Reading this site, sending an enquiry or booking a free consultation does not
         create a practitioner-client relationship. That relationship begins only
         when we accept your case and you agree to the programme terms.
       </p>

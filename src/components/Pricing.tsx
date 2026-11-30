@@ -90,12 +90,8 @@ export default function Pricing() {
         </div>
 
         <div className="mx-auto mt-12 grid max-w-[1120px] grid-cols-1 gap-6 lg:grid-cols-[1.08fr_0.92fr] lg:items-stretch">
-          {/* What is included — second on mobile, first on desktop */}
-          <Reveal
-            delay={0.14}
-            className="order-2 lg:order-1"
-            testid="pricing-plan-card"
-          >
+          {/* What is included */}
+          <Reveal delay={0.14} testid="pricing-plan-card">
             <div className="relative flex h-full flex-col overflow-hidden rounded-[28px] border border-forest/10 bg-paper p-7 shadow-[0_24px_60px_-46px_rgba(29,44,26,0.35)] sm:p-9 lg:p-10">
               <div className="flex items-center gap-3">
                 <span className="flex h-10 w-10 items-center justify-center rounded-full bg-sagebg text-moss">
@@ -155,12 +151,8 @@ export default function Pricing() {
             </div>
           </Reveal>
 
-          {/* Price panel — first on mobile, second on desktop */}
-          <Reveal
-            delay={0.2}
-            className="order-1 lg:order-2"
-            testid="pricing-fees-card"
-          >
+          {/* Price panel */}
+          <Reveal delay={0.2} testid="pricing-fees-card">
             <div className="relative flex h-full flex-col overflow-hidden rounded-[28px] bg-forest p-6 text-cream shadow-[0_30px_70px_-40px_rgba(29,44,26,0.6)] sm:p-8 lg:p-9">
               <div
                 aria-hidden="true"

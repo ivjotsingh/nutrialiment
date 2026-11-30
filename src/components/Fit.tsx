@@ -138,7 +138,7 @@ export default function Fit() {
                   data-testid="fit-book-cta"
                   className="group inline-flex items-center justify-center gap-2.5 rounded-full bg-forest px-7 py-4 text-[14px] font-semibold text-cream transition-colors duration-300 hover:bg-pine"
                 >
-                  Book a free fit call
+                  Book a free consultation
                   <ArrowRight
                     size={16}
                     strokeWidth={2}
