@@ -113,7 +113,9 @@ export default function Process() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.5 }}
               transition={{ duration: 0.75, delay: 0.1 * i, ease: EASE }}
-              className="relative z-10 flex flex-col items-center text-center"
+              className={`relative z-10 flex flex-col items-center text-center ${
+                i === STEPS.length - 1 ? "col-span-2 sm:col-span-1" : ""
+              }`}
             >
               <div className="relative">
                 <motion.span
