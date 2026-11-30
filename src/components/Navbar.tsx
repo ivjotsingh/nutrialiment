@@ -11,7 +11,7 @@ const WHATSAPP_URL = waLink("Hi Mansi, I'd like to know more about your nutritio
 const LINKS = [
   { label: "Where we help", href: "#where-we-help" },
   { label: "Process", href: "#process" },
-  { label: "Programme", href: "#programme" },
+  { label: "Pricing", href: "#pricing" },
   { label: "Why Mansi", href: "#why-mansi" },
   { label: "Stories", href: "#stories" },
 ];

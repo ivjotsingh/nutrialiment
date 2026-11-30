@@ -4,12 +4,14 @@ import Hero from "./components/Hero";
 import About from "./components/About";
 import Services from "./components/Services";
 import Process from "./components/Process";
-import Included from "./components/Included";
+import Pricing from "./components/Pricing";
+import Fit from "./components/Fit";
 import WhyMansi from "./components/WhyMansi";
 import Stories from "./components/Stories";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import WhatsAppBubble from "./components/WhatsAppBubble";
+import StickyMobileCTA from "./components/StickyMobileCTA";
 import { LegalProvider } from "./components/Legal";
 import { useLenis } from "./hooks/useLenis";
 import { Cursor } from "./components/motion/Cursor";
@@ -34,11 +36,13 @@ export default function App() {
             <Stories />
             <Services />
             <Process />
-            <Included />
+            <Pricing />
+            <Fit />
             <Contact />
           </main>
           <Footer />
           <WhatsAppBubble />
+          <StickyMobileCTA />
           <ScrollProgress />
           <SproutProgress />
           <Cursor />

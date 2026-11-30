@@ -14,7 +14,7 @@ import { waLink, INSTAGRAM_URL, EMAIL_ADDRESS, EMAIL_URL } from "../lib/constant
 const NAV = [
   { label: "Where we help", href: "#where-we-help" },
   { label: "Process", href: "#process" },
-  { label: "Programme", href: "#programme" },
+  { label: "Pricing", href: "#pricing" },
   { label: "Why Mansi", href: "#why-mansi" },
   { label: "Stories", href: "#stories" },
 ];
@@ -68,7 +68,7 @@ export default function Footer() {
         </div>
       </motion.div>
 
-      <div className="mx-auto max-w-[1480px] px-6 py-16 lg:px-12 lg:py-20">
+      <div className="mx-auto max-w-[1480px] px-6 pt-16 pb-28 lg:px-12 lg:py-20">
         <div className="grid grid-cols-1 gap-12 md:grid-cols-12">
           <div className="md:col-span-5">
             <Logo light testid="footer-brand-logo" play="view" />
@@ -160,6 +160,13 @@ export default function Footer() {
               className="inline-flex min-h-6 items-center transition-colors hover:text-cream"
             >
               Terms
+            </button>
+            <button
+              type="button"
+              onClick={() => openLegal("refund")}
+              className="inline-flex min-h-6 items-center transition-colors hover:text-cream"
+            >
+              Refunds
             </button>
             <button
               type="button"

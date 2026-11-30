@@ -13,6 +13,9 @@ export default function WhatsAppBubble() {
   const shouldReduceMotion = useReducedMotion();
 
   useEffect(() => {
+    // The sticky mobile bar carries WhatsApp below lg; keep the floating
+    // prompt for desktop, where there is room for it.
+    if (window.matchMedia("(max-width: 1023px)").matches) return;
     if (sessionStorage.getItem(SESSION_KEY)) return;
     const timer = window.setTimeout(() => {
       // Don't cover the contact form or a CTA if the visitor has scrolled on.
@@ -32,7 +35,7 @@ export default function WhatsAppBubble() {
   };
 
   return (
-    <div className="fixed bottom-4 right-4 z-50 flex flex-col items-end gap-3 sm:bottom-6 sm:right-6">
+    <div className="fixed bottom-4 right-4 z-50 hidden flex-col items-end gap-3 sm:bottom-6 sm:right-6 lg:flex">
       <AnimatePresence>
         {open && (
           <motion.div

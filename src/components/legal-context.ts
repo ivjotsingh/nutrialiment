@@ -1,6 +1,6 @@
 import { createContext, useContext } from "react";
 
-export type LegalKind = "privacy" | "terms" | "disclaimer";
+export type LegalKind = "privacy" | "terms" | "refund" | "disclaimer";
 
 export type LegalContextValue = {
   openLegal: (kind: LegalKind) => void;

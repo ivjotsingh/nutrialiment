@@ -7,7 +7,7 @@ import {
   useTransform,
   useVelocity,
 } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Star } from "lucide-react";
 import { MaskedLines } from "./Reveal";
 import { BOOK_LINK } from "../lib/constants";
 import { EASE } from "../lib/motion";
@@ -193,46 +193,66 @@ export default function Hero() {
               </motion.a>
             </Magnetic>
 
-            <motion.div
-              initial={shouldReduceMotion ? false : { opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.9, delay: 1.25 }}
-              data-testid="hero-stats"
-              className="mt-16 grid max-w-[520px] grid-cols-3 gap-3 border-t border-forest/10 pt-8 sm:gap-6"
+            <motion.a
+              href="#stories"
+              data-testid="hero-trust-strip"
+              aria-label="Read client stories — rated 5 stars, trusted by 1,500+ clients, 8+ years of practice"
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.9, delay: 1.25, ease: EASE }}
+              whileHover={shouldReduceMotion ? undefined : { y: -2 }}
+              className="group mt-12 block max-w-[560px] overflow-hidden rounded-2xl border border-forest/10 bg-paper/70 shadow-[0_18px_42px_-34px_rgba(29,44,26,0.35)] transition-[border-color,background-color,box-shadow] duration-300 hover:border-moss/25 hover:bg-paper hover:shadow-[0_24px_48px_-32px_rgba(29,44,26,0.4)]"
             >
-              {[
-                {
-                  key: "years",
-                  value: <Counter to={8} suffix="+" />,
-                  label: "Years of practice",
-                },
-                {
-                  key: "clients",
-                  value: (
-                    <Counter
-                      to={1500}
-                      suffix="+"
-                      format={(n) => Math.round(n).toLocaleString("en-IN")}
-                    />
-                  ),
-                  label: "Clients guided",
-                },
-                {
-                  key: "one-to-one",
-                  value: "1:1",
-                  label: "Support from Mansi",
-                },
-              ].map((stat) => (
-                <div key={stat.key}>
-                  <p className="font-serif text-[26px] font-light leading-none text-ink sm:text-[36px]">
-                    {stat.value}
-                  </p>
-                  <p className="mt-2.5 text-[10px] font-semibold uppercase leading-[1.5] tracking-[0.12em] text-faint sm:text-[11px] sm:tracking-[0.16em]">
-                    {stat.label}
+              <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 px-5 py-4">
+                <div>
+                  <div
+                    role="img"
+                    aria-label="5 out of 5 stars"
+                    className="flex items-center gap-0.5 text-[#b98a2e]"
+                  >
+                    {[0, 1, 2, 3, 4].map((star) => (
+                      <Star
+                        key={star}
+                        size={12}
+                        fill="currentColor"
+                        strokeWidth={0}
+                        aria-hidden="true"
+                      />
+                    ))}
+                  </div>
+                  <p className="mt-1 text-[11px] font-semibold leading-none text-soft">
+                    Trusted by <Counter to={1500} suffix="+" /> clients
                   </p>
                 </div>
-              ))}
-            </motion.div>
+
+                <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-faint transition-colors duration-300 group-hover:text-forest">
+                  <span className="hidden sm:inline">Read their stories</span>
+                  <ArrowUpRight
+                    size={13}
+                    className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                  />
+                </span>
+              </div>
+
+              <div className="grid grid-cols-2 gap-4 border-t border-forest/10 px-5 py-4 sm:gap-6">
+                <div>
+                  <p className="font-serif text-[24px] font-light leading-none text-ink sm:text-[28px]">
+                    <Counter to={8} suffix="+" />
+                  </p>
+                  <p className="mt-2 text-[9px] font-semibold uppercase leading-[1.4] tracking-[0.12em] text-faint sm:text-[10px] sm:tracking-[0.16em]">
+                    Years of practice
+                  </p>
+                </div>
+                <div>
+                  <p className="font-serif text-[24px] font-light leading-none text-ink sm:text-[28px]">
+                    1:1
+                  </p>
+                  <p className="mt-2 text-[9px] font-semibold uppercase leading-[1.4] tracking-[0.12em] text-faint sm:text-[10px] sm:tracking-[0.16em]">
+                    Support from Mansi
+                  </p>
+                </div>
+              </div>
+            </motion.a>
           </div>
 
           {/* Right column */}
