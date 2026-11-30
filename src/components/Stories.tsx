@@ -29,12 +29,12 @@ const VIDEOS: VideoStory[] = [
       "One year of nutrition built around training, recovery and competition.",
   },
   {
-    id: "father",
-    name: "A father's story",
+    id: "family",
+    name: "A family's story",
     tag: "Sports nutrition · young athlete",
     line: "A father noticed a real difference.",
     duration: "0:40",
-    poster: "/assets/stories/father-story-poster.jpg",
+    poster: "/assets/stories/family-story-poster.jpg",
     src: "/assets/stories/client-story-2.mp4",
     caption:
       "A parent on the plan, the energy and the change he saw.",
@@ -150,34 +150,28 @@ function VideoCard({
           caption: video.caption,
         })
       }
-      className="group relative block w-full overflow-hidden rounded-[22px] border border-cream/10 bg-black text-left shadow-[0_24px_60px_-30px_rgba(0,0,0,0.6)] transition-transform duration-500 motion-safe:hover:-translate-y-1 focus-visible:outline-offset-4"
+      className="group flex h-full w-full flex-col overflow-hidden rounded-[22px] border border-cream/10 bg-pine/30 text-left shadow-[0_24px_60px_-30px_rgba(0,0,0,0.5)] transition-transform duration-500 motion-safe:hover:-translate-y-1 focus-visible:outline-offset-4"
     >
-      <img
-        src={video.poster}
-        alt=""
-        width={720}
-        height={1280}
-        loading="lazy"
-        decoding="async"
-        className="aspect-[9/16] w-full object-cover transition-transform duration-700 group-hover:scale-[1.035]"
-      />
-      <span
-        aria-hidden="true"
-        className="absolute inset-x-0 bottom-0 h-[34%] bg-forest"
-      />
-      <span
-        aria-hidden="true"
-        className="absolute inset-x-0 bottom-[34%] h-[15%] bg-gradient-to-t from-forest to-transparent"
-      />
-      <span className="absolute right-4 top-4 rounded-full bg-forest/70 px-2.5 py-1 text-[10px] font-semibold tracking-[0.12em] text-cream/80 backdrop-blur">
-        {video.duration}
-      </span>
-      <span className="absolute inset-0 flex items-center justify-center">
-        <span className="flex h-16 w-16 items-center justify-center rounded-full border border-cream/40 bg-cream/10 text-cream backdrop-blur-md transition-all duration-500 group-hover:scale-110 group-hover:border-sage group-hover:bg-sage group-hover:text-forest">
-          <Play size={22} className="ml-0.5 fill-current" />
+      <span className="relative block overflow-hidden bg-black">
+        <img
+          src={video.poster}
+          alt=""
+          width={720}
+          height={1280}
+          loading="lazy"
+          decoding="async"
+          className="aspect-[9/16] w-full object-cover transition-transform duration-700 group-hover:scale-[1.035]"
+        />
+        <span className="absolute right-4 top-4 rounded-full bg-forest/70 px-2.5 py-1 text-[10px] font-semibold tracking-[0.12em] text-cream/80 backdrop-blur">
+          {video.duration}
+        </span>
+        <span className="absolute inset-0 flex items-center justify-center">
+          <span className="flex h-16 w-16 items-center justify-center rounded-full border border-cream/40 bg-cream/10 text-cream backdrop-blur-md transition-all duration-500 group-hover:scale-110 group-hover:border-sage group-hover:bg-sage group-hover:text-forest">
+            <Play size={22} className="ml-0.5 fill-current" />
+          </span>
         </span>
       </span>
-      <span className="absolute inset-x-0 bottom-0 p-6 sm:p-7">
+      <span className="flex flex-1 flex-col p-5 sm:p-6">
         <span className="block text-[10px] font-bold uppercase tracking-[0.24em] text-sage">
           Client story
         </span>
@@ -190,7 +184,7 @@ function VideoCard({
         <span className="mt-4 block font-serif text-[16px] italic leading-snug text-cream/85">
           {video.line}
         </span>
-        <span className="mt-4 inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-cream/70">
+        <span className="mt-auto inline-flex items-center gap-2 pt-5 text-[10px] font-bold uppercase tracking-[0.2em] text-cream/70">
           Watch the story
           <ArrowUpRight
             size={13}
