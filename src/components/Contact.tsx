@@ -3,7 +3,6 @@ import type { FormEvent } from "react";
 import { ArrowUpRight, ChevronDown, Instagram, Mail, MessageCircle } from "lucide-react";
 import { motion } from "framer-motion";
 import { Reveal } from "./Reveal";
-import { useLegal } from "./legal-context";
 import { waLink, INSTAGRAM_URL, EMAIL_ADDRESS, EMAIL_URL } from "../lib/constants";
 import { WordReveal } from "./motion/WordReveal";
 import { Magnetic } from "./motion/Magnetic";
@@ -48,7 +47,6 @@ const CONTACTS = [
 export default function Contact() {
   const [form, setForm] = useState({ name: "", phone: "", email: "", goal: "", message: "" });
   const [sentHref, setSentHref] = useState<string | null>(null);
-  const { openLegal } = useLegal();
   const [emailUser, emailDomain] = EMAIL_ADDRESS.split("@");
 
   const onSubmit = (e: FormEvent) => {
@@ -102,8 +100,12 @@ export default function Contact() {
             </WordReveal>
             <Reveal delay={0.12}>
               <p className="mt-6 max-w-[420px] text-[17px] leading-[1.7] text-soft">
-                Share a few details and Mansi will get back to you within 24
-                hours. No obligation.
+                Share a few details and Mansi will get back to you during
+                consultation hours. No obligation.
+              </p>
+              <p className="mt-3 max-w-[420px] text-[13px] leading-[1.6] text-faint">
+                Consultations: Monday, Tuesday, Thursday, Friday and Saturday,
+                10:00 AM to 7:00 PM IST.
               </p>
             </Reveal>
 
@@ -296,13 +298,12 @@ export default function Contact() {
               <p className="mt-4 text-center text-[12px] leading-relaxed text-faint">
                 Your details are sent via WhatsApp and are not stored on this
                 site.{" "}
-                <button
-                  type="button"
-                  onClick={() => openLegal("privacy")}
+                <a
+                  href="/privacy/"
                   className="font-semibold text-forest underline decoration-forest/30 underline-offset-2 hover:decoration-forest"
                 >
                   Privacy notice
-                </button>
+                </a>
                 .
               </p>
             </form>

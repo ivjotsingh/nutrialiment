@@ -1,19 +1,24 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, Mail, Menu, MessageCircle, Phone, X } from "lucide-react";
+import { ArrowRight, Instagram, Mail, Menu, MessageCircle, Phone, X } from "lucide-react";
 import { Logo } from "./Logo";
-import { BOOK_LINK, EMAIL_ADDRESS, EMAIL_URL, PHONE_URL, waLink } from "../lib/constants";
+import { BOOK_LINK, EMAIL_ADDRESS, EMAIL_URL, INSTAGRAM_URL, PHONE_URL, waLink } from "../lib/constants";
 import { startScroll, stopScroll } from "../hooks/useLenis";
 import { Magnetic } from "./motion/Magnetic";
 
 const WHATSAPP_URL = waLink("Hi Mansi, I'd like to know more about your nutrition programme.");
 
+const isHome =
+  window.location.pathname === "/" || window.location.pathname === "/index.html";
+const sectionHref = (hash: string) => (isHome ? hash : `/${hash}`);
+
 const LINKS = [
-  { label: "Where we help", href: "#where-we-help" },
-  { label: "Process", href: "#process" },
-  { label: "Pricing", href: "#pricing" },
-  { label: "Why Mansi", href: "#why-mansi" },
-  { label: "Stories", href: "#stories" },
+  { label: "Where we help", href: sectionHref("#where-we-help") },
+  { label: "Process", href: sectionHref("#process") },
+  { label: "Pricing", href: sectionHref("#pricing") },
+  { label: "Why Mansi", href: sectionHref("#why-mansi") },
+  { label: "Stories", href: sectionHref("#stories") },
+  { label: "Recipes", href: "/recipes/" },
 ];
 
 export default function Navbar() {
@@ -149,6 +154,17 @@ export default function Navbar() {
           >
             <MessageCircle size={14} className="text-sage" />
             WhatsApp
+          </a>
+          <a
+            href={INSTAGRAM_URL}
+            data-testid="banner-instagram-link"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="NutriAliment on Instagram"
+            className="inline-flex min-h-6 items-center gap-2 text-cream/85 transition-colors hover:text-cream"
+          >
+            <Instagram size={14} className="text-sage" />
+            <span className="hidden sm:inline">Instagram</span>
           </a>
           <a
             href={EMAIL_URL}

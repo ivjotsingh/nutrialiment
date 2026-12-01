@@ -1,22 +1,7 @@
-import {
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-} from "react";
 import type { ReactNode } from "react";
-import { X } from "lucide-react";
 import { EMAIL_ADDRESS, EMAIL_URL } from "../lib/constants";
-import { startScroll, stopScroll } from "../hooks/useLenis";
-import { LegalContext } from "./legal-context";
-import type { LegalKind } from "./legal-context";
-
-const TITLES: Record<LegalKind, string> = {
-  privacy: "Privacy notice",
-  terms: "Terms & conditions",
-  refund: "Refunds & rescheduling",
-  disclaimer: "Medical disclaimer",
-};
+import type { LegalKind } from "../lib/legal";
+import { LEGAL_TITLES } from "../lib/legal";
 
 function InlineEmail() {
   return (
@@ -190,7 +175,7 @@ function PrivacyContent() {
 function TermsContent() {
   return (
     <>
-      <LegalMeta>Last updated 30 November 2026</LegalMeta>
+      <LegalMeta>Last updated 1 December 2026</LegalMeta>
       <p>
         These terms govern your use of this website and the nutrition services
         offered by NutriAliment by Mansi. By using the site or booking a service,
@@ -214,41 +199,59 @@ function TermsContent() {
 
       <h3>3. What we provide</h3>
       <p>
-        We provide nutrition assessment, personalised plans, consultations,
-        follow-up support and nutrition education. We do not provide emergency
-        care, medical diagnosis, prescriptions or treatment for disease. Our
-        services complement, and do not replace, the care of your doctor or
-        another qualified health professional.
+        NutriAliment provides general health and wellness support through
+        nutrition assessment, personalised plans, consultations, follow-ups and
+        nutrition education. Specific outcomes are not guaranteed, and clients
+        participate voluntarily. We do not provide emergency care, medical
+        diagnosis, prescriptions or treatment for disease. Our services
+        complement, and do not replace, the care of your doctor or another
+        qualified health professional.
       </p>
 
-      <h3>4. Bookings and payment</h3>
+      <h3>4. Payment</h3>
       <p>
-        Programme descriptions, durations and prices are set out on the pricing
-        section of this site. Prices are shown in US dollars and are one-time
-        unless stated otherwise; ongoing programmes do not auto-renew. Payment
-        must be completed before a paid programme begins unless we agree
-        otherwise. Online payments are handled by a third-party payment
-        provider; we do not store your card, bank or UPI details.
+        Full payment must be received and confirmed before your programme
+        begins. All payments are final and non-refundable. Future price changes
+        will not affect the plan you have purchased. Prices are shown in US
+        dollars and are one-time; programmes do not auto-renew. Where you pay
+        online, the payment is handled by a third-party payment provider, and
+        we do not store your card, bank or UPI details.
       </p>
 
-      <h3>5. Your responsibilities</h3>
+      <h3>5. Client responsibilities</h3>
       <p>
-        To get the most from your programme, please give us accurate and
-        complete information, tell us about medical conditions, medication,
-        allergies, pregnancy and recent tests, and keep us updated if something
-        changes. Speak to your doctor before making significant changes to your
-        nutrition, supplements or medication. Attend calls on time and tell us
-        if a plan is not working for you.
+        You agree to communicate respectfully, provide accurate and complete
+        information, and participate actively in your plan. Misconduct or
+        prolonged non-engagement may result in termination of the service
+        without a refund. Please tell us about medical conditions, medication,
+        allergies, pregnancy and recent tests, speak to your doctor before
+        making significant changes, and attend scheduled calls on time.
       </p>
 
-      <h3>6. Consultations and scheduling</h3>
+      <h3>6. Consultations and availability</h3>
       <p>
-        Consultations take place by video, audio, phone or in person as agreed.
-        Please give us at least 24 hours’ notice if you need to reschedule.
-        Full details are in our refunds and rescheduling policy.
+        Consultations and follow-ups are provided at NutriAliment&rsquo;s
+        discretion. Operating hours are Monday, Tuesday, Thursday, Friday and
+        Saturday, 10:00 AM to 7:00 PM IST. Scheduled sessions are subject to
+        availability and may be adjusted by NutriAliment.
       </p>
 
-      <h3>7. Plans and intellectual property</h3>
+      <h3>7. Plan validity</h3>
+      <p>
+        Each plan expires at the end of its subscription period. Unused
+        consultations cannot be refunded, transferred, rolled over or extended,
+        except under the approved pause policy in section 8.
+      </p>
+
+      <h3>8. Pause policy</h3>
+      <p>
+        The 3, 6 and 12-month plans qualify for a pause. The 1-month plan does
+        not qualify. The maximum pause is 14 days and requires prior approval
+        from NutriAliment. Any extension cannot exceed the approved pause
+        duration.
+      </p>
+
+      <h3>9. Plans and intellectual property</h3>
       <p>
         Your plan, recipes, documents and other materials we provide are for
         your personal use. Please do not copy, resell, publish or share them for
@@ -257,7 +260,7 @@ function TermsContent() {
         otherwise.
       </p>
 
-      <h3>8. Acceptable use</h3>
+      <h3>10. Acceptable use</h3>
       <p>
         Please do not misuse the site, attempt unauthorised access, scrape or
         copy its content, upload malicious code, impersonate another person,
@@ -265,7 +268,7 @@ function TermsContent() {
         may suspend or end access if these rules are breached.
       </p>
 
-      <h3>9. Third-party services</h3>
+      <h3>11. Third-party services</h3>
       <p>
         We use third-party services such as WhatsApp, Google Fonts, Instagram,
         Cloudflare and payment providers. Their own terms and privacy policies
@@ -273,7 +276,7 @@ function TermsContent() {
         availability or practices.
       </p>
 
-      <h3>10. Testimonials and results</h3>
+      <h3>12. Testimonials and results</h3>
       <p>
         Client stories are shared with permission and reflect individual
         experiences. Results vary from person to person, and we do not guarantee
@@ -282,38 +285,40 @@ function TermsContent() {
         meaning.
       </p>
 
-      <h3>11. Disclaimers and liability</h3>
+      <h3>13. Disclaimers and liability</h3>
       <p>
-        The website is provided on an “as is” and “as available” basis. To the
-        extent permitted by law, we are not liable for indirect or consequential
-        loss arising from your use of the site or reliance on general
-        information on it. Nothing in these terms limits any liability that
-        cannot be limited by law, or your statutory consumer rights.
+        The website is provided on an &ldquo;as is&rdquo; and &ldquo;as
+        available&rdquo; basis. To the extent permitted by law, we are not
+        liable for indirect or consequential loss arising from your use of the
+        site or reliance on general information on it. Nothing in these terms
+        limits any liability that cannot be limited by law, or your statutory
+        consumer rights.
       </p>
 
-      <h3>12. Ending the service</h3>
+      <h3>14. Ending the service</h3>
       <p>
-        We may decline or end a service if it is outside our scope, unsafe, or if
-        these terms are breached. Refunds are handled under our refunds and
-        rescheduling policy. You may stop at any time; fees paid for services
-        already delivered are non-refundable except as stated in that policy.
+        We may decline, suspend or end a service for misconduct, prolonged
+        non-engagement, unsafe circumstances, cases outside our scope, or breach
+        of these terms. In those circumstances, payments remain final and
+        non-refundable. You may stop at any time, but stopping does not create
+        a refund entitlement.
       </p>
 
-      <h3>13. Governing law</h3>
+      <h3>15. Governing law</h3>
       <p>
         These terms are governed by the laws of India, and the courts at Delhi
         have jurisdiction. We ask that you contact us first so we can try to
         resolve any issue amicably.
       </p>
 
-      <h3>14. Changes</h3>
+      <h3>16. Changes</h3>
       <p>
         We may update these terms from time to time. The date at the top will
         change when we do, and continued use of the site means you accept the
         updated terms.
       </p>
 
-      <h3>15. Contact</h3>
+      <h3>17. Contact</h3>
       <p>
         Questions about these terms can be sent to <InlineEmail />.
       </p>
@@ -324,96 +329,63 @@ function TermsContent() {
 function RefundContent() {
   return (
     <>
-      <LegalMeta>Last updated 30 November 2026</LegalMeta>
+      <LegalMeta>Last updated 1 December 2026</LegalMeta>
       <p>
-        We want you to know how rescheduling, pausing and refunds work before
-        you pay. This policy applies to consultations and programmes booked
-        directly with NutriAliment by Mansi.
+        This policy explains payment, refunds, plan validity and pauses for
+        consultations and programmes booked directly with NutriAliment by
+        Mansi.
       </p>
 
-      <h3>1. Before you pay</h3>
+      <h3>1. Payment</h3>
       <p>
-        Please read the programme details and ask us any questions. A free
-        consultation is an opportunity to decide whether the programme is right
-        for you; it is not a commitment to buy.
+        Full payment is required before your programme begins and is confirmed
+        once received. All payments are final and non-refundable. Future price
+        changes will not affect the plan you have purchased. Prices are in US
+        dollars, are one-time, and do not auto-renew.
       </p>
 
-      <h3>2. Rescheduling a consultation</h3>
-      <ul className="mt-3 list-disc space-y-2 pl-5 marker:text-sage">
-        <li>
-          Free consultation: reschedule at least 24 hours before the slot at no
-          charge.
-        </li>
-        <li>
-          Paid consultation: one free reschedule with at least 24 hours’
-          notice. Further changes may be treated as a new booking.
-        </li>
-        <li>
-          Late arrival: we will use the remaining time. More than 15 minutes
-          late may be treated as a no-show.
-        </li>
-        <li>
-          No-show: may be treated as delivered. If there is an emergency,
-          contact us and we will try to accommodate you.
-        </li>
-      </ul>
-
-      <h3>3. Cancelling before the programme starts</h3>
+      <h3>2. Consultations and availability</h3>
       <p>
-        If you cancel within 7 days of payment and before your first
-        consultation, we will refund the programme fee less any third-party
-        payment fees. If you cancel after the first consultation but before your
-        personalised plan is delivered, we will deduct the value of the
-        consultation already provided (US$69) and refund the balance, less any
-        payment fees.
+        Consultations and follow-ups are provided at NutriAliment&rsquo;s
+        discretion. Operating hours are Monday, Tuesday, Thursday, Friday and
+        Saturday, 10:00 AM to 7:00 PM IST. Sessions are subject to availability.
+        Missed or unused consultations are not refundable.
       </p>
 
-      <h3>4. After your plan is delivered</h3>
+      <h3>3. Plan validity</h3>
       <p>
-        Because your plan is personalised and prepared for you, programme fees
-        are non-refundable once your plan has been delivered. If something is
-        not right, tell us; we will correct errors and revise the plan within
-        the revision schedule for your programme.
+        Plans expire at the end of their subscription period. Unused
+        consultations cannot be refunded, transferred, rolled over or extended,
+        except under the approved pause policy below.
       </p>
 
-      <h3>5. Pausing a programme</h3>
+      <h3>4. Pause policy</h3>
       <p>
-        If illness, pregnancy, travel or another significant event makes it
-        difficult to continue, you may ask to pause once for up to 60 days.
-        Please tell us in writing, ideally with a week’s notice. For a medical
-        pause, we may ask for a doctor’s note. The pause is at our discretion,
-        and the programme resumes when it ends. Time already used is not
-        refunded.
+        The 3, 6 and 12-month plans qualify for a pause. The 1-month plan does
+        not qualify. The maximum pause is 14 days, requires prior approval from
+        NutriAliment, and any extension cannot exceed the approved pause
+        duration. A pause does not create a refund entitlement.
       </p>
 
-      <h3>6. If we cancel</h3>
+      <h3>5. Termination for misconduct or non-engagement</h3>
       <p>
-        If we cannot provide a service you have paid for, we will offer an
-        alternative or refund the unused portion.
+        Misconduct or prolonged non-engagement may result in termination of the
+        service without a refund.
       </p>
 
-      <h3>7. How to request</h3>
-      <p>
-        Email <InlineEmail /> with your name, payment date, programme and the
-        reason for your request. We will acknowledge it within 5 business days.
-        Approved refunds are processed within 7 to 10 business days to the original
-        payment method. Bank or payment-provider fees may be deducted.
-      </p>
-
-      <h3>8. Chargebacks</h3>
+      <h3>6. Chargebacks</h3>
       <p>
         Please contact us before raising a chargeback so we can try to resolve
-        the issue. Raising a chargeback does not remove the need to follow this
-        policy.
+        the issue. Raising a chargeback does not change this policy.
       </p>
 
-      <h3>9. Your statutory rights</h3>
+      <h3>7. Your statutory rights</h3>
       <p>
-        Nothing in this policy limits any rights you have under applicable
-        consumer law.
+        Nothing in this policy limits any rights you have under applicable law
+        that cannot be excluded.
       </p>
 
-      <h3>10. Contact</h3>
+      <h3>8. Contact</h3>
       <p>
         Questions about this policy can be sent to <InlineEmail /> or +91 99531
         75709.
@@ -435,8 +407,10 @@ function DisclaimerContent() {
 
       <h3>1. General information only</h3>
       <p>
-        Articles, recipes, service descriptions and other content on this site
-        are provided to help you understand nutrition and our approach. They are
+        Services are provided for general health and wellness support. Specific
+        outcomes are not guaranteed, and participation is voluntary. Articles,
+        recipes, service descriptions and other content on this site are
+        provided to help you understand nutrition and our approach. They are
         not tailored to your medical history and should not be used to diagnose
         or treat a health condition.
       </p>
@@ -500,91 +474,25 @@ function LegalContent({ kind }: { kind: LegalKind }) {
   return <DisclaimerContent />;
 }
 
-export function LegalProvider({ children }: { children: ReactNode }) {
-  const [kind, setKind] = useState<LegalKind | null>(null);
-  const dialogRef = useRef<HTMLDialogElement>(null);
-  const openerRef = useRef<HTMLElement | null>(null);
-
-  const openLegal = useCallback((next: LegalKind) => {
-    if (document.activeElement instanceof HTMLElement) {
-      openerRef.current = document.activeElement;
-    }
-    setKind(next);
-  }, []);
-
-  const restoreFocus = useCallback(() => {
-    window.setTimeout(() => openerRef.current?.focus(), 0);
-  }, []);
-
-  const close = useCallback(() => {
-    // React's onClose does not fire for every programmatic close, so reset
-    // state explicitly to make sure scrolling is restored.
-    setKind(null);
-    if (dialogRef.current?.open) dialogRef.current.close();
-    restoreFocus();
-  }, [restoreFocus]);
-
-  useEffect(() => {
-    const dialog = dialogRef.current;
-    if (!dialog || !kind) return;
-
-    stopScroll();
-    if (!dialog.open) dialog.showModal();
-
-    return () => {
-      startScroll();
-    };
-  }, [kind]);
-
+export function LegalPage({ kind }: { kind: LegalKind }) {
   return (
-    <LegalContext.Provider value={{ openLegal }}>
-      {children}
-
-      <dialog
-        ref={dialogRef}
-        data-testid="legal-dialog"
-        aria-labelledby="legal-dialog-title"
-        onClose={() => {
-          setKind(null);
-          restoreFocus();
-        }}
-        onCancel={() => {
-          setKind(null);
-          restoreFocus();
-        }}
-        onClick={(event) => {
-          if (event.target === event.currentTarget) close();
-        }}
-        className="legal-dialog"
-      >
-        {kind && (
-          <div className="flex max-h-[85vh] flex-col">
-            <div className="flex items-start justify-between gap-6 border-b border-forest/10 px-6 py-5 sm:px-9">
-              <div>
-                <p className="eyebrow text-faint">NutriAliment</p>
-                <h2
-                  id="legal-dialog-title"
-                  className="mt-2 font-serif text-[28px] font-light leading-tight text-ink sm:text-[32px]"
-                >
-                  {TITLES[kind]}
-                </h2>
-              </div>
-              <button
-                type="button"
-                onClick={close}
-                aria-label="Close"
-                className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-forest/15 text-ink transition-colors hover:bg-sagebg"
-              >
-                <X size={19} />
-              </button>
-            </div>
-
-            <div className="legal-copy min-h-0 overflow-y-auto px-6 py-6 text-[15px] leading-[1.75] text-soft sm:px-9 sm:py-8">
-              <LegalContent kind={kind} />
-            </div>
-          </div>
-        )}
-      </dialog>
-    </LegalContext.Provider>
+    <article className="bg-cream pb-24 pt-[150px]">
+      <div className="mx-auto max-w-[820px] px-6">
+        <a
+          href="/"
+          className="inline-flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.14em] text-moss transition-colors hover:text-forest"
+        >
+          <span aria-hidden="true">&larr;</span>
+          Back to home
+        </a>
+        <p className="eyebrow mt-8 text-faint">NutriAliment</p>
+        <h1 className="mt-4 font-serif text-[42px] font-light leading-[1.08] text-ink sm:text-[52px]">
+          {LEGAL_TITLES[kind]}
+        </h1>
+        <div className="legal-copy mt-10 max-w-none text-[15px] leading-[1.75] text-soft">
+          <LegalContent kind={kind} />
+        </div>
+      </div>
+    </article>
   );
 }

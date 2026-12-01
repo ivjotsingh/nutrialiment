@@ -12,6 +12,9 @@ export function Logo({
 }) {
   const ring = light ? "#f6f4ef" : "#1d2c1a";
   const reduce = useReducedMotion();
+  const isHome =
+    window.location.pathname === "/" || window.location.pathname === "/index.html";
+  const href = isHome ? "#top" : "/";
 
   const reveal =
     play === "mount"
@@ -23,7 +26,7 @@ export function Logo({
 
   return (
     <a
-      href="#top"
+      href={href}
       data-testid={testid}
       className="group flex shrink-0 items-center gap-3"
       aria-label="NutriAliment by Mansi home"

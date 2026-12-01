@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, Check, Sparkles, UserRound } from "lucide-react";
+import { ArrowDown, ArrowRight, Check, Sparkles, UserRound } from "lucide-react";
 import { Reveal } from "./Reveal";
 import { WordReveal } from "./motion/WordReveal";
 import { Magnetic } from "./motion/Magnetic";
@@ -10,7 +10,7 @@ const INCLUDED = [
   "Flexible diet plans centred on your routine",
   "Analysis of blood reports and Body composition assessment",
   "Customised recipes and eating guidance",
-  "Weekly audio + monthly video calls",
+  "Planned audio check-ins and video calls",
   "Food swaps, dining-out and travel guidance",
   "Supplement strategy and superfoods, where appropriate",
   "Competition fuelling, training and recovery",
@@ -148,12 +148,24 @@ export default function Pricing() {
                   handoffs.
                 </p>
               </div>
+
+              <a
+                href="#pricing-fees"
+                data-testid="mobile-see-pricing"
+                className="mt-5 inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-moss transition-colors hover:text-forest lg:hidden"
+              >
+                See pricing
+                <ArrowDown size={13} />
+              </a>
             </div>
           </Reveal>
 
           {/* Price panel */}
           <Reveal delay={0.2} testid="pricing-fees-card">
-            <div className="relative flex h-full flex-col overflow-hidden rounded-[28px] bg-forest p-6 text-cream shadow-[0_30px_70px_-40px_rgba(29,44,26,0.6)] sm:p-8 lg:p-9">
+            <div
+              id="pricing-fees"
+              className="relative flex h-full flex-col overflow-hidden rounded-[28px] bg-forest p-6 text-cream shadow-[0_30px_70px_-40px_rgba(29,44,26,0.6)] sm:p-8 lg:p-9"
+            >
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0"
@@ -294,7 +306,16 @@ export default function Pricing() {
 
                 <p className="mt-3 text-[10px] leading-[1.6] text-cream/35">
                   All prices in USD. One-time payment, no auto-renewal.
+                  Payments are final and non-refundable. Plans expire at the
+                  end of their term. Pause is available on 3, 6 and 12-month
+                  plans only, subject to approval.
                 </p>
+                <a
+                  href="/refunds/"
+                  className="mt-2 inline-block text-[10px] font-semibold text-sage underline decoration-sage/30 underline-offset-2 transition-colors hover:text-cream"
+                >
+                  Read payment and refund policy
+                </a>
               </div>
             </div>
           </Reveal>

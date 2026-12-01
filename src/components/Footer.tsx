@@ -8,15 +8,20 @@ import {
 } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { Logo } from "./Logo";
-import { useLegal } from "./legal-context";
 import { waLink, INSTAGRAM_URL, EMAIL_ADDRESS, EMAIL_URL } from "../lib/constants";
+import { LEGAL_PATHS } from "../lib/legal";
+
+const isHome =
+  window.location.pathname === "/" || window.location.pathname === "/index.html";
+const sectionHref = (hash: string) => (isHome ? hash : `/${hash}`);
 
 const NAV = [
-  { label: "Where we help", href: "#where-we-help" },
-  { label: "Process", href: "#process" },
-  { label: "Pricing", href: "#pricing" },
-  { label: "Why Mansi", href: "#why-mansi" },
-  { label: "Stories", href: "#stories" },
+  { label: "Where we help", href: sectionHref("#where-we-help") },
+  { label: "Process", href: sectionHref("#process") },
+  { label: "Pricing", href: sectionHref("#pricing") },
+  { label: "Why Mansi", href: sectionHref("#why-mansi") },
+  { label: "Stories", href: sectionHref("#stories") },
+  { label: "Recipes", href: "/recipes/" },
 ];
 
 const MARQUEE_ITEMS = [
@@ -29,7 +34,6 @@ const MARQUEE_ITEMS = [
 ];
 
 export default function Footer() {
-  const { openLegal } = useLegal();
   const reduce = useReducedMotion();
 
   const { scrollY } = useScroll();
@@ -137,6 +141,11 @@ export default function Footer() {
                   <ArrowUpRight size={14} className="opacity-50 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                 </a>
               </li>
+              <li className="pt-1 text-[12px] leading-[1.6] text-cream/45">
+                Consultations: Mon, Tue, Thu, Fri, Sat
+                <br />
+                10:00 AM to 7:00 PM IST
+              </li>
             </ul>
           </div>
         </div>
@@ -147,34 +156,30 @@ export default function Footer() {
             reserved.
           </p>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px] text-cream/50">
-            <button
-              type="button"
-              onClick={() => openLegal("privacy")}
+            <a
+              href={LEGAL_PATHS.privacy}
               className="inline-flex min-h-6 items-center transition-colors hover:text-cream"
             >
               Privacy
-            </button>
-            <button
-              type="button"
-              onClick={() => openLegal("terms")}
+            </a>
+            <a
+              href={LEGAL_PATHS.terms}
               className="inline-flex min-h-6 items-center transition-colors hover:text-cream"
             >
               Terms
-            </button>
-            <button
-              type="button"
-              onClick={() => openLegal("refund")}
+            </a>
+            <a
+              href={LEGAL_PATHS.refund}
               className="inline-flex min-h-6 items-center transition-colors hover:text-cream"
             >
               Refunds
-            </button>
-            <button
-              type="button"
-              onClick={() => openLegal("disclaimer")}
+            </a>
+            <a
+              href={LEGAL_PATHS.disclaimer}
               className="inline-flex min-h-6 items-center transition-colors hover:text-cream"
             >
               Medical disclaimer
-            </button>
+            </a>
           </div>
           <p className="text-[13px] text-cream/50">
             Clinical &amp; Sports Nutritionist · New Delhi, India

@@ -29,3 +29,10 @@ coverage/
 memory/test_credentials.md
 # Local motion previews (not part of the site build)
 /preview/
+# Generated static pages (npm run pages)
+/privacy/
+/terms/
+/refunds/
+/disclaimer/
+/recipes/
+/programmes/

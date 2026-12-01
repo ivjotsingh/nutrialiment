@@ -1,1 +1,2 @@
-/* /index.html 200
+# Static content pages are generated at build time.
+# No SPA fallback: unknown paths should return 404.

@@ -21,7 +21,7 @@ const STEPS = [
   { icon: ClipboardList, label: ["Consultation &", "Assessment"] },
   { icon: TestTubes, label: ["Blood, Gut & DNA", "Testing"] },
   { icon: CalendarDays, label: ["Personalised Monthly", "Diet Plans"] },
-  { icon: Users, label: ["Weekly Follow-ups for", "Tracking"] },
+  { icon: Users, label: ["Planned Follow-ups for", "Tracking"] },
   { icon: MessageCircle, label: ["WhatsApp Support"] },
 ];
 

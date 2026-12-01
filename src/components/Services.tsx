@@ -9,7 +9,6 @@ import {
 } from "lucide-react";
 import { Reveal } from "./Reveal";
 import { motion, useReducedMotion } from "framer-motion";
-import { waLink } from "../lib/constants";
 import { WordReveal } from "./motion/WordReveal";
 import { TiltCard } from "./motion/TiltCard";
 
@@ -17,36 +16,42 @@ const SERVICES = [
   {
     icon: Activity,
     title: "Clinical & Metabolic Care",
+    href: "/programmes/metabolic-health/",
     desc: "Guided by your medical history and blood work.",
     tags: ["Diabetes", "PCOS", "Thyroid", "Cholesterol"],
   },
   {
     icon: Soup,
     title: "Gut & Digestive Health",
+    href: "/programmes/gut-health/",
     desc: "Find triggers and build a gut-friendly routine.",
     tags: ["Bloating", "Digestion"],
   },
   {
     icon: Scale,
     title: "Healthy Weight Management",
+    href: "/programmes/weight-management/",
     desc: "Sustainable results without crash diets.",
     tags: ["Fat loss", "Body composition"],
   },
   {
     icon: Baby,
     title: "Women's & Family Nutrition",
+    href: "/programmes/women-family/",
     desc: "Hormones, pregnancy, postpartum and childhood.",
     tags: ["Pregnancy", "Postpartum", "Kids"],
   },
   {
     icon: Sparkles,
     title: "Everyday Wellbeing",
+    href: "/programmes/everyday-wellbeing/",
     desc: "Fix nutritional gaps and lift your energy.",
     tags: ["Energy", "Micronutrients"],
   },
   {
     icon: Dumbbell,
     title: "Sports & Performance Nutrition",
+    href: "/programmes/sports-performance/",
     desc: "Fuel, recovery and performance for your sport.",
     tags: ["Training fuel", "Recovery"],
   },
@@ -79,7 +84,7 @@ export default function Services() {
           </WordReveal>
           <Reveal delay={0.12}>
             <p className="mt-5 text-[16px] text-cream/60">
-              Tap any area to enquire directly on WhatsApp.
+              Tap any area to see how we can help.
             </p>
           </Reveal>
         </div>
@@ -95,11 +100,7 @@ export default function Services() {
               <TiltCard className="h-full rounded-[22px]" max={5}>
                 <motion.a
                   data-testid={`service-link-${i}`}
-                  href={waLink(
-                    `Hi Mansi, I'd like to know more about ${s.title}.`
-                  )}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href={s.href}
                   whileHover={shouldReduceMotion ? undefined : { y: -4 }}
                   transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                   className="group flex h-full flex-col rounded-[22px] border border-cream/10 bg-paper p-8 shadow-[0_12px_32px_-24px_rgba(8,18,7,0.3)] transition-[border-color,box-shadow,background-color] duration-500 hover:border-sage/40 hover:shadow-[0_26px_54px_-28px_rgba(8,18,7,0.42)]"

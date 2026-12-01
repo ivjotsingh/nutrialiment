@@ -1,0 +1,404 @@
+[
+  {
+    "slug": "metabolic-health",
+    "label": "Metabolic health",
+    "title": "PCOS, thyroid and metabolic nutrition",
+    "metaTitle": "PCOS, Thyroid and Metabolic Nutrition in Delhi | NutriAliment",
+    "metaDescription": "Personalised nutrition for PCOS, thyroid, insulin resistance and cholesterol. Work with Mansi Chadha, clinical and sports nutritionist in New Delhi.",
+    "eyebrow": "Where we help",
+    "intro": "Metabolic health is not one number or one report. I look at your history, your labs, your cycle, your sleep and the food you actually eat, then build a plan you can keep using after the programme ends.",
+    "whoFor": [
+      "You have PCOS or PCOD and want a practical food plan alongside your medical care.",
+      "You are managing thyroid, insulin resistance, cholesterol or a family history of metabolic disease.",
+      "You have been given a diet chart that does not fit your kitchen, work or family meals.",
+      "You want to understand your reports instead of guessing what to cut out."
+    ],
+    "whatWeLookAt": [
+      "Recent blood reports, including HbA1c, fasting glucose, lipids, thyroid and key nutrients where relevant.",
+      "Your cycle, energy, sleep, stress and digestion.",
+      "The meals you already eat, who cooks, and how often you eat out or travel.",
+      "Medication and supplements, so the plan works with your doctor's care."
+    ],
+    "howItWorks": [
+      {
+        "title": "Assessment",
+        "body": "We go through your history, reports, routine and food preferences. No judgement, no starting from a blank template."
+      },
+      {
+        "title": "Your plan",
+        "body": "You get a practical plan built around your kitchen, with portions, swaps and simple explanations."
+      },
+      {
+        "title": "Review and adjust",
+        "body": "We track what is changing and adjust the plan as your reports, schedule and appetite change."
+      }
+    ],
+    "included": [
+      "Blood report review and body composition assessment",
+      "A personalised food plan with portions and swaps",
+      "Guidance for eating out, travel and family meals",
+      "Supplement suggestions only where appropriate",
+      "Follow-up support during the programme"
+    ],
+    "sampleDay": [
+      { "meal": "Breakfast", "idea": "Moong dal pancakes with yogurt and mint chutney" },
+      { "meal": "Lunch", "idea": "Coconut greens and paneer bowl with brown rice" },
+      { "meal": "Snack", "idea": "Roasted chana and a piece of fruit" },
+      { "meal": "Dinner", "idea": "Vegetable dal khichdi with cucumber salad" }
+    ],
+    "faqs": [
+      {
+        "q": "Will I have to give up rice and roti?",
+        "a": "No. Rice and roti can stay. We adjust portions, pair them with protein and fibre, and look at the whole day rather than banning a single food."
+      },
+      {
+        "q": "Do you work with my doctor?",
+        "a": "Yes. Your doctor remains responsible for diagnosis, medication and medical decisions. I work alongside that care and encourage you to share relevant reports."
+      },
+      {
+        "q": "Will my reports improve?",
+        "a": "I cannot guarantee a specific result. Nutrition, sleep, movement and medical care all play a role. We track progress and adjust, but individual outcomes vary."
+      }
+    ],
+    "relatedRecipes": [
+      "coconut-greens-paneer-bowl",
+      "moong-dal-pancakes",
+      "vegetable-dal-khichdi"
+    ]
+  },
+  {
+    "slug": "gut-health",
+    "label": "Gut health",
+    "title": "Gut and digestive nutrition",
+    "metaTitle": "Gut Health Nutrition in Delhi | Bloating and Digestion | NutriAliment",
+    "metaDescription": "Personalised nutrition for bloating, digestion, constipation and food triggers. Work with clinical nutritionist Mansi Chadha in New Delhi.",
+    "eyebrow": "Where we help",
+    "intro": "Digestive symptoms are rarely solved by cutting out one food forever. We start with a clear history, look for patterns, and build a plan that calms symptoms without making your world smaller.",
+    "whoFor": [
+      "You deal with bloating, constipation, loose stools, reflux or discomfort after meals.",
+      "You have been diagnosed with IBS or another digestive condition and want food support alongside treatment.",
+      "You suspect a food trigger but are tired of guessing.",
+      "You want to eat more variety, not less."
+    ],
+    "whatWeLookAt": [
+      "Your symptoms, their timing and how they change with food, stress and sleep.",
+      "Fibre, fluid, meal timing and portion sizes.",
+      "Fermented foods, caffeine, alcohol and ultra-processed foods.",
+      "Medical history, medication and any tests or diagnoses you already have."
+    ],
+    "howItWorks": [
+      {
+        "title": "Symptom review",
+        "body": "We map what is happening and when, rather than starting with a long list of foods to avoid."
+      },
+      {
+        "title": "A calmer plan",
+        "body": "You get simple changes to fibre, portions, cooking methods and meal timing, adjusted to your routine."
+      },
+      {
+        "title": "Reintroduce with confidence",
+        "body": "Where appropriate, we reintroduce foods gradually so your diet becomes wider and more flexible."
+      }
+    ],
+    "included": [
+      "A structured symptom and food history",
+      "A personalised plan with gentle fibre and portion changes",
+      "Guidance on cooking, chewing and meal timing",
+      "Support with travel and eating out",
+      "Referral back to your doctor when symptoms need medical review"
+    ],
+    "sampleDay": [
+      { "meal": "Breakfast", "idea": "Warm oats with banana and chia" },
+      { "meal": "Lunch", "idea": "Quinoa and rajma salad with cucumber" },
+      { "meal": "Snack", "idea": "Plain yogurt with a little fruit" },
+      { "meal": "Dinner", "idea": "Tofu and vegetable stir-fry with rice" }
+    ],
+    "faqs": [
+      {
+        "q": "Do I need a gut test?",
+        "a": "Not always. We start with your history and symptoms. If a test is needed, your doctor can advise which one is appropriate."
+      },
+      {
+        "q": "Should I cut out gluten and dairy?",
+        "a": "Only if there is a clear reason. Removing foods unnecessarily can make your diet narrower and harder to sustain. We assess first."
+      },
+      {
+        "q": "How long will it take to feel better?",
+        "a": "Some people notice changes in a few weeks. Others need more time, especially with long-standing symptoms. We review progress together."
+      }
+    ],
+    "relatedRecipes": [
+      "quinoa-rajma-salad",
+      "tofu-vegetable-stir-fry",
+      "roasted-carrot-chickpea-chaat"
+    ]
+  },
+  {
+    "slug": "weight-management",
+    "label": "Weight management",
+    "title": "Weight and body composition",
+    "metaTitle": "Weight Management Nutrition in Delhi | NutriAliment",
+    "metaDescription": "Sustainable weight and body composition support with a clinical nutritionist. No crash diets, no starvation. Personalised plans by Mansi Chadha.",
+    "eyebrow": "Where we help",
+    "intro": "I am not interested in a plan you can only follow for two weeks. We work on meals, portions, strength, sleep and the situations that usually derail you, so the result holds after the programme.",
+    "whoFor": [
+      "You want fat loss without losing muscle or energy.",
+      "You have tried crash diets and want a plan you can actually repeat.",
+      "You have a health marker your doctor is watching alongside your weight.",
+      "You want to understand portions and hunger instead of weighing every bite forever."
+    ],
+    "whatWeLookAt": [
+      "Your goals, measurements, body composition and relevant reports.",
+      "Meal pattern, appetite, sleep, steps and strength training.",
+      "Work travel, family meals, celebrations and eating out.",
+      "Medication, supplements and any history of restrictive eating."
+    ],
+    "howItWorks": [
+      {
+        "title": "Baseline",
+        "body": "We look at where you are now, not just the scale. Measurements, habits and energy matter."
+      },
+      {
+        "title": "A plan that fits",
+        "body": "Your meals are built around food you already like, with portions that keep you full."
+      },
+      {
+        "title": "Adjust as you go",
+        "body": "As your routine and body change, the plan changes with you."
+      }
+    ],
+    "included": [
+      "Body composition assessment",
+      "A personalised plan with portions and meal timing",
+      "Protein, fibre and hydration guidance",
+      "Food swaps for eating out and travel",
+      "Progress reviews during the programme"
+    ],
+    "sampleDay": [
+      { "meal": "Breakfast", "idea": "Blueberry oats bowl" },
+      { "meal": "Lunch", "idea": "Grilled chicken and tomato salad with roti" },
+      { "meal": "Snack", "idea": "Buttermilk and a handful of nuts" },
+      { "meal": "Dinner", "idea": "Vegetable dal khichdi with yogurt" }
+    ],
+    "faqs": [
+      {
+        "q": "How much weight can I lose?",
+        "a": "I do not promise a number. The pace depends on your starting point, health, routine and consistency. We focus on sustainable changes and track what is actually happening."
+      },
+      {
+        "q": "Will I be hungry all the time?",
+        "a": "The plan is built to include protein, fibre and enough volume. If hunger is high, we adjust. Hunger is information, not a failure."
+      },
+      {
+        "q": "Do I need supplements?",
+        "a": "Only if your intake or reports suggest a gap. Food comes first, and supplements are discussed in context."
+      }
+    ],
+    "relatedRecipes": [
+      "grilled-chicken-tomato-salad",
+      "blueberry-oats-bowl",
+      "coconut-greens-paneer-bowl"
+    ]
+  },
+  {
+    "slug": "women-family",
+    "label": "Women and family",
+    "title": "Pregnancy, postpartum and family nutrition",
+    "metaTitle": "Pregnancy and Postpartum Nutrition in Delhi | NutriAliment",
+    "metaDescription": "Personalised nutrition for pregnancy, postpartum, breastfeeding and family meals. Support alongside your obstetrician and paediatrician.",
+    "eyebrow": "Where we help",
+    "intro": "Pregnancy and postpartum nutrition has to work for the whole household, not just the person who is pregnant. We build plans around your appetite, your medical care and the food your family already cooks.",
+    "whoFor": [
+      "You are planning a pregnancy, pregnant or recovering after birth.",
+      "You are breastfeeding and want to eat well without complicated rules.",
+      "You are managing nausea, appetite changes, iron or calcium concerns.",
+      "You want family meals that support you without cooking two separate menus."
+    ],
+    "whatWeLookAt": [
+      "Your trimester, medical history and your obstetrician's advice.",
+      "Iron, calcium, protein, vitamin D and B12 where relevant.",
+      "Nausea, appetite, digestion, sleep and feeding routine.",
+      "Family preferences, who cooks, and how much time you actually have."
+    ],
+    "howItWorks": [
+      {
+        "title": "Talk to your care team",
+        "body": "Your obstetrician or doctor leads your medical care. I work alongside them and encourage you to share relevant reports."
+      },
+      {
+        "title": "Plan for your stage",
+        "body": "The plan changes with the trimester, your appetite and your recovery."
+      },
+      {
+        "title": "Make it family-friendly",
+        "body": "One menu for the house, with portions and additions that work for you."
+      }
+    ],
+    "included": [
+      "A plan for your stage of pregnancy or recovery",
+      "Iron, calcium and protein focused meal ideas",
+      "Snacks for nausea, low appetite or night feeds",
+      "Family meal guidance",
+      "Supplement discussions with your doctor"
+    ],
+    "sampleDay": [
+      { "meal": "Breakfast", "idea": "Strawberry yogurt parfait with oats" },
+      { "meal": "Lunch", "idea": "Beetroot and lentil soup with roti and paneer" },
+      { "meal": "Snack", "idea": "Roasted chana and fruit" },
+      { "meal": "Dinner", "idea": "Vegetable dal khichdi with cucumber salad" }
+    ],
+    "faqs": [
+      {
+        "q": "Can I follow this alongside my obstetrician?",
+        "a": "Yes. Your obstetrician remains in charge of your medical care. I work with the reports and advice you share and encourage you to discuss any changes with them."
+      },
+      {
+        "q": "Do you plan for the whole family?",
+        "a": "Yes. The aim is one practical menu for the house, with adjustments for your needs rather than separate cooking for everyone."
+      },
+      {
+        "q": "What about supplements?",
+        "a": "Pregnancy supplements should be decided with your doctor. I can help you understand what you are taking and how it fits with food, but I do not replace medical advice."
+      }
+    ],
+    "relatedRecipes": [
+      "beetroot-lentil-soup",
+      "strawberry-yogurt-parfait",
+      "vegetable-dal-khichdi"
+    ]
+  },
+  {
+    "slug": "everyday-wellbeing",
+    "label": "Everyday wellbeing",
+    "title": "Everyday energy and wellbeing",
+    "metaTitle": "Everyday Nutrition and Energy Support in Delhi | NutriAliment",
+    "metaDescription": "Personalised nutrition for low energy, skipped meals, travel and everyday wellbeing. Practical plans by clinical nutritionist Mansi Chadha.",
+    "eyebrow": "Where we help",
+    "intro": "Not every nutrition goal is a diagnosis. Sometimes you are tired, skipping meals, travelling constantly or running on coffee. We start there, with small changes that fit a real week.",
+    "whoFor": [
+      "You feel tired through the day and suspect your meals are part of it.",
+      "You skip breakfast, eat late or rely on takeaway more than you want.",
+      "You travel or work odd hours and want a routine that survives it.",
+      "You want to close nutrient gaps without turning food into a spreadsheet."
+    ],
+    "whatWeLookAt": [
+      "Meal timing, portion sizes, caffeine and hydration.",
+      "Sleep, stress, work pattern and travel.",
+      "Recent reports if you have them.",
+      "The foods you actually enjoy and can repeat."
+    ],
+    "howItWorks": [
+      {
+        "title": "Start with your week",
+        "body": "We look at a normal week, not an ideal one, and find the meals that are slipping."
+      },
+      {
+        "title": "Small, repeatable changes",
+        "body": "You get a handful of changes that make the biggest difference, not a complete life overhaul."
+      },
+      {
+        "title": "Build a routine",
+        "body": "We practice the plan across workdays, travel and weekends until it feels normal."
+      }
+    ],
+    "included": [
+      "A practical meal rhythm for your week",
+      "Breakfast, lunch and snack options that travel well",
+      "Hydration and caffeine guidance",
+      "Simple nutrient-dense additions",
+      "Follow-up support during the programme"
+    ],
+    "sampleDay": [
+      { "meal": "Breakfast", "idea": "Blueberry oats bowl or eggs on toast" },
+      { "meal": "Lunch", "idea": "Roasted carrot and chickpea chaat with roti" },
+      { "meal": "Snack", "idea": "Fruit and yogurt" },
+      { "meal": "Dinner", "idea": "Tofu and vegetable stir-fry with rice" }
+    ],
+    "faqs": [
+      {
+        "q": "Do I need blood tests?",
+        "a": "Not always. If your energy has changed or you have symptoms, your doctor can advise which tests are appropriate. We can work with reports if you have them."
+      },
+      {
+        "q": "Can you help with a busy travel schedule?",
+        "a": "Yes. Travel, airports, hotels and client dinners are part of the plan, not an exception."
+      },
+      {
+        "q": "How is this different from a diet chart?",
+        "a": "A chart tells you what to eat. We work on why your current routine is not holding, then build something you can repeat."
+      }
+    ],
+    "relatedRecipes": [
+      "roasted-carrot-chickpea-chaat",
+      "blueberry-oats-bowl",
+      "grilled-vegetable-wrap"
+    ]
+  },
+  {
+    "slug": "sports-performance",
+    "label": "Sports and performance",
+    "title": "Sports and performance nutrition",
+    "metaTitle": "Sports Nutrition in Delhi | Performance and Recovery | NutriAliment",
+    "metaDescription": "Sports nutrition for cyclists, swimmers, runners and strength athletes. Fuel training, recovery and competition with Mansi Chadha, ACE certified.",
+    "eyebrow": "Where we help",
+    "intro": "Training is only half the work. I help you fuel the sessions, recover between them and show up on competition day without guessing what to eat.",
+    "whoFor": [
+      "You train for a sport, a race or a strength goal and want your food to support it.",
+      "You are constantly sore, flat or running out of energy in sessions.",
+      "You travel for work or competition and need a plan that moves with you.",
+      "You want body composition changes without compromising performance."
+    ],
+    "whatWeLookAt": [
+      "Training volume, schedule and competition calendar.",
+      "Carbohydrate and protein timing around sessions.",
+      "Hydration, sweat losses and recovery.",
+      "Supplements, body composition goals and medical history."
+    ],
+    "howItWorks": [
+      {
+        "title": "Training map",
+        "body": "We look at your week, your sport and the sessions that matter most."
+      },
+      {
+        "title": "Fuel and recover",
+        "body": "You get a plan for before, during and after training, plus everyday meals."
+      },
+      {
+        "title": "Competition ready",
+        "body": "We rehearse race day or match day so nothing is new on the day."
+      }
+    ],
+    "included": [
+      "Training and competition fuelling plan",
+      "Recovery and hydration guidance",
+      "Body composition assessment",
+      "Travel and eating-out strategies",
+      "Supplement review where appropriate"
+    ],
+    "sampleDay": [
+      { "meal": "Breakfast", "idea": "Blueberry oats bowl with yogurt" },
+      { "meal": "Pre-training", "idea": "Banana and a small handful of nuts" },
+      { "meal": "Post-training", "idea": "Green recovery smoothie" },
+      { "meal": "Dinner", "idea": "Grilled chicken and tomato salad with rice" }
+    ],
+    "faqs": [
+      {
+        "q": "Do you work with my coach?",
+        "a": "Yes, if you want. I can coordinate with your coach or physio so the nutrition plan supports the training plan."
+      },
+      {
+        "q": "What about race day?",
+        "a": "We plan and rehearse it in advance, including meals, fluids and supplements. Nothing new on race day."
+      },
+      {
+        "q": "Do I need supplements?",
+        "a": "Only where they are useful and appropriate. Food first, then a targeted supplement plan if needed."
+      }
+    ],
+    "relatedRecipes": [
+      "green-recovery-smoothie",
+      "grilled-vegetable-wrap",
+      "grilled-chicken-tomato-salad"
+    ]
+  }
+]
