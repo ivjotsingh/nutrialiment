@@ -6,7 +6,7 @@ import { Magnetic } from "./motion/Magnetic";
 import { BOOK_LINK } from "../lib/constants";
 
 const FOR_YOU = [
-  "You want a plan that fits your kitchen, your work and your family — not a separate life.",
+  "You want a plan that fits your kitchen, your work and your family, not a separate life.",
   "You're willing to share recent reports and talk honestly about food, sleep and stress.",
   "You want to understand the why, so the changes hold after the programme ends.",
   "Your goal needs patience: hormones, gut, pregnancy, recovery, sport or a marker your doctor is watching.",
@@ -18,7 +18,7 @@ const NOT_FOR_YOU = [
   "You want a supplement or medication to replace changes to food, rather than support them.",
   "You want a ready-made chart with no conversation, no reports and no follow-up.",
   "You need urgent or hospital care. That is a doctor's job, and I will point you there.",
-  "You're not comfortable sharing the basics that make a plan safe — medication, allergies, health history or recent tests.",
+  "You're not comfortable sharing the basics that make a plan safe: medication, allergies, health history or recent tests.",
 ];
 
 export default function Fit() {

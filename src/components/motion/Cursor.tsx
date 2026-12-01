@@ -3,8 +3,8 @@ import { motion, useMotionValue, useReducedMotion, useSpring } from "framer-moti
 
 /**
  * A soft sage ring that trails the pointer on fine-pointer devices.
- * The native cursor is intentionally kept — this is an aura, not a
- * replacement — so usability and text selection are untouched.
+ * The native cursor is intentionally kept. This is an aura, not a
+ * replacement, so usability and text selection are untouched.
  */
 export function Cursor() {
   const reduce = useReducedMotion();

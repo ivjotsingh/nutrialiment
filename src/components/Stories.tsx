@@ -79,7 +79,7 @@ const TRANSFORMATIONS: Transformation[] = [
   {
     id: "weight-management",
     tag: "Weight management",
-    line: "11 kg down in 6 months — without crash diet.",
+    line: "11 kg down in 6 months, without a crash diet.",
     meta: "Before / after",
     image: "/assets/stories/client-weight-management-11kg.jpg",
     webp: "/assets/stories/client-weight-management-11kg-900.webp",
@@ -341,7 +341,7 @@ export default function Stories() {
         </WordReveal>
         <Reveal delay={0.12}>
           <p className="mt-5 max-w-[620px] text-[16px] leading-[1.7] text-cream/60">
-            Real programmes, real timelines and real words — shared with
+            Real programmes, real timelines and real words, all shared with
             permission. Individual results vary and are not guaranteed.
           </p>
         </Reveal>

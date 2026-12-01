@@ -27,7 +27,7 @@ type Association = {
 const ASSOCIATIONS: Association[] = [
   { img: "/assets/logo-fortis.png", alt: "Fortis", sub: "Clinical Nutritionist", width: 256, height: 96 },
   { img: "/assets/logo-fitnessfirst.svg", alt: "Fitness First", sub: "Sports Nutrition", width: 164, height: 33 },
-  { img: null, alt: "IHM PUSA — New Delhi", sub: "Postgraduate, Dietetics", textMark: true },
+  { img: null, alt: "IHM PUSA, New Delhi", sub: "Postgraduate, Dietetics", textMark: true },
   { img: "/assets/logo-yogaalliance.png", alt: "Yoga Alliance", sub: "TTC Yoga Certified", width: 501, height: 155 },
   { img: "/assets/logo-ace.png", alt: "ACE logo", sub: "ACE USA Certified, Sports Nutrition", width: 152, height: 152 },
 ];

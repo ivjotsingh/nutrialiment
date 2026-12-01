@@ -2,7 +2,7 @@
  * Shared motion tokens.
  *
  * One easing family across the whole site is what makes motion feel designed
- * rather than assembled. `organic` is a long, soft decelerate — things arrive
+ * rather than assembled. `organic` is a long, soft decelerate. Things arrive
  * and settle, like a leaf touching down.
  */
 

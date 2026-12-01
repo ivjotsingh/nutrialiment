@@ -26,7 +26,7 @@ export function Logo({
       href="#top"
       data-testid={testid}
       className="group flex shrink-0 items-center gap-3"
-      aria-label="NutriAliment by Mansi — home"
+      aria-label="NutriAliment by Mansi home"
     >
       <motion.svg
         width="42"

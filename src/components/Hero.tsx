@@ -196,7 +196,7 @@ export default function Hero() {
             <motion.a
               href="#stories"
               data-testid="hero-trust-strip"
-              aria-label="Read client stories — rated 5 stars, trusted by 1,500+ clients, 8+ years of practice"
+              aria-label="Read client stories, rated 5 stars, trusted by 1,500+ clients, 8+ years of practice"
               initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.9, delay: 1.25, ease: EASE }}

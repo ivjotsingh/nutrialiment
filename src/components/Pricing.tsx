@@ -83,7 +83,7 @@ export default function Pricing() {
           </div>
           <Reveal delay={0.12} className="lg:col-span-4 lg:col-start-9">
             <p className="max-w-[420px] text-[16px] leading-[1.7] text-soft lg:text-[17px]">
-              Clinical, performance and everyday support in one plan — with
+              Clinical, performance and everyday support in one plan, with
               direct, one-to-one guidance from Mansi.
             </p>
           </Reveal>
@@ -105,7 +105,7 @@ export default function Pricing() {
               </h3>
               <p className="mt-4 max-w-[540px] text-[15px] leading-[1.7] text-soft">
                 A practical approach to weight, gut, metabolic and everyday
-                wellness — with the clinical and performance depth when you
+                wellness, with the clinical and performance depth when you
                 need it.
               </p>
 

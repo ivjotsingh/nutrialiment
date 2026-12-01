@@ -396,7 +396,7 @@ function RefundContent() {
       <p>
         Email <InlineEmail /> with your name, payment date, programme and the
         reason for your request. We will acknowledge it within 5 business days.
-        Approved refunds are processed within 7–10 business days to the original
+        Approved refunds are processed within 7 to 10 business days to the original
         payment method. Bank or payment-provider fees may be deducted.
       </p>
 

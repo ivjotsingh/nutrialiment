@@ -40,7 +40,7 @@ const VARIANTS: Record<
 };
 
 /**
- * Hand-drawn botanical line art that draws itself — on mount for the hero,
+ * Hand-drawn botanical line art that draws itself, on mount for the hero,
  * on scroll for everything below. Strokes only, so it stays quiet behind text.
  */
 export function Sprig({
