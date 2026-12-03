@@ -6,9 +6,17 @@ import {
   useTransform,
   useVelocity,
 } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, MapPin } from "lucide-react";
 import { Logo } from "./Logo";
-import { waLink, INSTAGRAM_URL, EMAIL_ADDRESS, EMAIL_URL } from "../lib/constants";
+import {
+  waLink,
+  INSTAGRAM_URL,
+  EMAIL_ADDRESS,
+  EMAIL_URL,
+  ADDRESS_LINE_1,
+  ADDRESS_LINE_2,
+  MAPS_URL,
+} from "../lib/constants";
 import { LEGAL_PATHS } from "../lib/legal";
 
 const isHome =
@@ -145,6 +153,20 @@ export default function Footer() {
                 Consultations: Mon, Tue, Thu, Fri, Sat
                 <br />
                 10:00 AM to 7:00 PM IST
+              </li>
+              <li>
+                <a
+                  href={MAPS_URL}
+                  data-testid="footer-address-link"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex min-h-6 items-start gap-2 py-0.5 text-[13px] leading-[1.6] text-cream/50 transition-colors hover:text-cream"
+                >
+                  <MapPin size={14} className="mt-1 shrink-0 opacity-60 transition-transform group-hover:-translate-y-0.5" />
+                  <address className="not-italic">
+                    {ADDRESS_LINE_1}, {ADDRESS_LINE_2}
+                  </address>
+                </a>
               </li>
             </ul>
           </div>

@@ -1,9 +1,24 @@
 import { useState } from "react";
 import type { FormEvent } from "react";
-import { ArrowUpRight, ChevronDown, Instagram, Mail, MessageCircle } from "lucide-react";
+import {
+  ArrowUpRight,
+  ChevronDown,
+  Instagram,
+  Mail,
+  MapPin,
+  MessageCircle,
+} from "lucide-react";
 import { motion } from "framer-motion";
 import { Reveal } from "./Reveal";
-import { waLink, INSTAGRAM_URL, EMAIL_ADDRESS, EMAIL_URL } from "../lib/constants";
+import {
+  waLink,
+  INSTAGRAM_URL,
+  EMAIL_ADDRESS,
+  EMAIL_URL,
+  ADDRESS_LINE_1,
+  ADDRESS_LINE_2,
+  MAPS_URL,
+} from "../lib/constants";
 import { WordReveal } from "./motion/WordReveal";
 import { Magnetic } from "./motion/Magnetic";
 import { Sprig } from "./motion/Botanical";
@@ -107,6 +122,32 @@ export default function Contact() {
                 Consultations: Monday, Tuesday, Thursday, Friday and Saturday,
                 10:00 AM to 7:00 PM IST.
               </p>
+
+              <div className="mt-7 flex max-w-[420px] items-start gap-4 border-t border-forest/10 pt-6">
+                <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-sagebg text-moss">
+                  <MapPin size={18} strokeWidth={1.8} />
+                </span>
+                <div>
+                  <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-faint">
+                    Clinic
+                  </p>
+                  <address className="mt-1.5 not-italic text-[14px] leading-[1.7] text-soft">
+                    {ADDRESS_LINE_1}
+                    <br />
+                    {ADDRESS_LINE_2}
+                  </address>
+                  <a
+                    href={MAPS_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-testid="contact-address-link"
+                    className="mt-1.5 inline-flex items-center gap-1 text-[13px] font-semibold text-forest underline decoration-forest/30 underline-offset-2 transition-colors hover:decoration-forest"
+                  >
+                    Get directions
+                    <ArrowUpRight size={13} strokeWidth={2.2} />
+                  </a>
+                </div>
+              </div>
             </Reveal>
 
             <div className="mt-12 space-y-4">

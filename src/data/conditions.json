@@ -41,10 +41,10 @@
       "Follow-up support during the programme"
     ],
     "sampleDay": [
-      { "meal": "Breakfast", "idea": "Moong dal pancakes with yogurt and mint chutney" },
-      { "meal": "Lunch", "idea": "Coconut greens and paneer bowl with brown rice" },
+      { "meal": "Breakfast", "idea": "Moong dal cheela with yogurt and mint chutney" },
+      { "meal": "Lunch", "idea": "Coconut greens and tofu bowl with brown rice" },
       { "meal": "Snack", "idea": "Roasted chana and a piece of fruit" },
-      { "meal": "Dinner", "idea": "Vegetable dal khichdi with cucumber salad" }
+      { "meal": "Dinner", "idea": "Grilled chicken and tomato salad with roti" }
     ],
     "faqs": [
       {
@@ -61,9 +61,9 @@
       }
     ],
     "relatedRecipes": [
-      "coconut-greens-paneer-bowl",
-      "moong-dal-pancakes",
-      "vegetable-dal-khichdi"
+      "coconut-greens-tofu-bowl",
+      "sattu-nuts-laddo",
+      "roasted-cauliflower-yogurt-feta"
     ]
   },
   {
@@ -109,7 +109,7 @@
     ],
     "sampleDay": [
       { "meal": "Breakfast", "idea": "Warm oats with banana and chia" },
-      { "meal": "Lunch", "idea": "Quinoa and rajma salad with cucumber" },
+      { "meal": "Lunch", "idea": "Vegetable quinoa with black beans and cucumber" },
       { "meal": "Snack", "idea": "Plain yogurt with a little fruit" },
       { "meal": "Dinner", "idea": "Tofu and vegetable stir-fry with rice" }
     ],
@@ -128,7 +128,7 @@
       }
     ],
     "relatedRecipes": [
-      "quinoa-rajma-salad",
+      "vegetable-quinoa-black-beans",
       "tofu-vegetable-stir-fry",
       "roasted-carrot-chickpea-chaat"
     ]
@@ -178,7 +178,7 @@
       { "meal": "Breakfast", "idea": "Blueberry oats bowl" },
       { "meal": "Lunch", "idea": "Grilled chicken and tomato salad with roti" },
       { "meal": "Snack", "idea": "Buttermilk and a handful of nuts" },
-      { "meal": "Dinner", "idea": "Vegetable dal khichdi with yogurt" }
+      { "meal": "Dinner", "idea": "Beetroot and lentil soup with roti and paneer" }
     ],
     "faqs": [
       {
@@ -197,7 +197,7 @@
     "relatedRecipes": [
       "grilled-chicken-tomato-salad",
       "blueberry-oats-bowl",
-      "coconut-greens-paneer-bowl"
+      "coconut-greens-tofu-bowl"
     ]
   },
   {
@@ -242,10 +242,10 @@
       "Supplement discussions with your doctor"
     ],
     "sampleDay": [
-      { "meal": "Breakfast", "idea": "Strawberry yogurt parfait with oats" },
+      { "meal": "Breakfast", "idea": "Oats with yogurt and fruit" },
       { "meal": "Lunch", "idea": "Beetroot and lentil soup with roti and paneer" },
       { "meal": "Snack", "idea": "Roasted chana and fruit" },
-      { "meal": "Dinner", "idea": "Vegetable dal khichdi with cucumber salad" }
+      { "meal": "Dinner", "idea": "Coconut greens and tofu with rice" }
     ],
     "faqs": [
       {
@@ -263,8 +263,8 @@
     ],
     "relatedRecipes": [
       "beetroot-lentil-soup",
-      "strawberry-yogurt-parfait",
-      "vegetable-dal-khichdi"
+      "coconut-greens-tofu-bowl",
+      "moong-dal-cheela"
     ]
   },
   {
@@ -330,8 +330,8 @@
     ],
     "relatedRecipes": [
       "roasted-carrot-chickpea-chaat",
-      "blueberry-oats-bowl",
-      "grilled-vegetable-wrap"
+      "apple-feta-salad",
+      "blueberry-oats-bowl"
     ]
   },
   {
@@ -378,7 +378,7 @@
     "sampleDay": [
       { "meal": "Breakfast", "idea": "Blueberry oats bowl with yogurt" },
       { "meal": "Pre-training", "idea": "Banana and a small handful of nuts" },
-      { "meal": "Post-training", "idea": "Green recovery smoothie" },
+      { "meal": "Post-training", "idea": "Vegetable quinoa with black beans and yogurt" },
       { "meal": "Dinner", "idea": "Grilled chicken and tomato salad with rice" }
     ],
     "faqs": [
@@ -396,9 +396,9 @@
       }
     ],
     "relatedRecipes": [
-      "green-recovery-smoothie",
-      "grilled-vegetable-wrap",
-      "grilled-chicken-tomato-salad"
+      "grilled-chicken-tomato-salad",
+      "vegetable-quinoa-black-beans",
+      "blueberry-oats-bowl"
     ]
   }
 ]

@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { EMAIL_ADDRESS, EMAIL_URL } from "../lib/constants";
+import { ADDRESS, EMAIL_ADDRESS, EMAIL_URL } from "../lib/constants";
 import type { LegalKind } from "../lib/legal";
 import { LEGAL_TITLES } from "../lib/legal";
 
@@ -185,8 +185,8 @@ function TermsContent() {
       <h3>1. Who we are</h3>
       <p>
         NutriAliment by Mansi is a nutrition practice based in New Delhi, India,
-        led by Mansi Chadha. You can contact us at <InlineEmail /> or +91 99531
-        75709.
+        led by Mansi Chadha. Our clinic and correspondence address is{" "}
+        {ADDRESS}. You can contact us at <InlineEmail /> or +91 99531 75709.
       </p>
 
       <h3>2. Eligibility</h3>
