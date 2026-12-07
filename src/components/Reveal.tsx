@@ -9,12 +9,15 @@ export function Reveal({
   y = 18,
   className,
   testid,
+  amount = 0.15,
 }: {
   children: ReactNode;
   delay?: number;
   y?: number;
   className?: string;
   testid?: string;
+  /** Fraction of the element that must be in view before it reveals. */
+  amount?: number;
 }) {
   const shouldReduceMotion = useReducedMotion();
 
@@ -24,7 +27,7 @@ export function Reveal({
       className={className}
       initial={shouldReduceMotion ? false : { opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
+      viewport={{ once: true, amount }}
       transition={{ duration: 0.72, delay, ease: EASE }}
     >
       {children}

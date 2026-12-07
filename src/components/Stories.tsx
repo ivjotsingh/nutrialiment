@@ -1,5 +1,5 @@
 import { useCallback, useState } from "react";
-import { ArrowUpRight, Play } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Play } from "lucide-react";
 import { Reveal } from "./Reveal";
 import { WordReveal } from "./motion/WordReveal";
 import { Sprig } from "./motion/Botanical";
@@ -361,14 +361,15 @@ export default function Stories() {
                 key={video.id}
                 className="w-[82%] min-w-[82%] snap-start sm:mx-auto sm:w-full sm:min-w-0 sm:max-w-[360px]"
               >
-                <Reveal delay={0.08 * i} className="h-full">
+                <Reveal delay={0.08 * i} amount={0.01} className="h-full">
                   <VideoCard video={video} onOpen={setActive} />
                 </Reveal>
               </div>
             ))}
           </div>
-          <p className="mt-3 text-center text-[11px] text-cream/35 sm:hidden">
-            Swipe to see both stories.
+          <p className="mt-3 flex items-center justify-center gap-1.5 text-[11px] text-cream/35 sm:hidden">
+            Swipe to see both stories
+            <ArrowRight size={12} aria-hidden="true" />
           </p>
         </div>
 
@@ -385,7 +386,7 @@ export default function Stories() {
                 key={item.id}
                 className="w-[82%] min-w-[82%] snap-start lg:w-full lg:min-w-0"
               >
-                <Reveal delay={0.06 * i} className="h-full">
+                <Reveal delay={0.06 * i} amount={0.01} className="h-full">
                   <TransformationCard
                     item={item}
                     index={i}
@@ -395,6 +396,11 @@ export default function Stories() {
               </div>
             ))}
           </div>
+
+          <p className="mt-3 flex items-center justify-center gap-1.5 text-[11px] text-cream/35 lg:hidden">
+            Swipe to see all three timelines
+            <ArrowRight size={12} aria-hidden="true" />
+          </p>
 
           <p className="mt-4 text-[11px] leading-relaxed text-cream/40">
             Faces are blurred for privacy. Photos shared with permission.
