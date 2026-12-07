@@ -3,9 +3,7 @@ import {
   motion,
   useReducedMotion,
   useScroll,
-  useSpring,
   useTransform,
-  useVelocity,
 } from "framer-motion";
 import { ArrowRight, ArrowUpRight, Star } from "lucide-react";
 import { MaskedLines } from "./Reveal";
@@ -14,7 +12,6 @@ import { EASE } from "../lib/motion";
 import { Counter } from "./motion/Counter";
 import { Magnetic } from "./motion/Magnetic";
 import { RotatingSeal } from "./motion/RotatingSeal";
-import { TiltCard } from "./motion/TiltCard";
 import { FloatingLeaf } from "./motion/Botanical";
 
 const CREDENTIALS = [
@@ -28,20 +25,16 @@ export default function Hero() {
   const shouldReduceMotion = useReducedMotion();
   const heroRef = useRef<HTMLElement | null>(null);
 
-  const { scrollY, scrollYProgress } = useScroll({
+  const { scrollYProgress } = useScroll({
     target: heroRef,
     offset: ["start start", "end start"],
   });
 
-  const portraitY = useTransform(scrollYProgress, [0, 1], [0, 70]);
-  const imageY = useTransform(scrollYProgress, [0, 1], [-12, 26]);
+  // Keep depth on the whole portrait composition, but never move the photo
+  // inside its arch or tilt it with the pointer. Those two effects made the
+  // hero image visibly wobble while scrolling and hovering.
+  const portraitY = useTransform(scrollYProgress, [0, 1], [0, 40]);
   const glowY = useTransform(scrollYProgress, [0, 1], [0, 140]);
-
-  const velocity = useVelocity(scrollY);
-  const skewRaw = useTransform(velocity, [-1600, 0, 1600], [1.4, 0, -1.4], {
-    clamp: true,
-  });
-  const skewY = useSpring(skewRaw, { stiffness: 110, damping: 28, mass: 0.5 });
 
   const onPointerMove = (event: React.PointerEvent<HTMLElement>) => {
     if (!heroRef.current) return;
@@ -257,15 +250,10 @@ export default function Hero() {
 
           {/* Right column */}
           <div className="relative mt-8 lg:col-span-6 lg:mt-0">
-            <TiltCard
-              max={3}
-              spotlight={false}
+            <motion.div
+              style={shouldReduceMotion ? undefined : { y: portraitY }}
               className="relative ml-auto w-full max-w-[620px]"
             >
-              <motion.div
-                style={shouldReduceMotion ? undefined : { y: portraitY }}
-                className="relative"
-              >
               {/* Self-drawing arch outline */}
               <motion.div
                 aria-hidden="true"
@@ -311,9 +299,6 @@ export default function Hero() {
                     initial={shouldReduceMotion ? false : { scale: 1.12 }}
                     animate={{ scale: 1.06 }}
                     transition={{ duration: 1.8, delay: 0.45, ease: EASE }}
-                    style={
-                      shouldReduceMotion ? undefined : { y: imageY, skewY }
-                    }
                     className="aspect-[7/9] w-full object-cover object-[50%_15%] lg:aspect-auto lg:h-[min(78vh,780px)]"
                   />
                 </picture>
@@ -357,8 +342,7 @@ export default function Hero() {
                   ))}
                 </ul>
               </motion.div>
-              </motion.div>
-            </TiltCard>
+            </motion.div>
           </div>
         </div>
       </div>
