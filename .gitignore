@@ -30,6 +30,7 @@ memory/test_credentials.md
 # Local motion previews (not part of the site build)
 /preview/
 # Generated static pages (npm run pages)
+/404.html
 /privacy/
 /terms/
 /refunds/

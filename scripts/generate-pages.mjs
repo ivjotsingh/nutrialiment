@@ -46,7 +46,15 @@ function escapeHtml(value) {
     .replaceAll('"', "&quot;");
 }
 
-function head({ title, description, canonical, image, jsonLd, ogType = "website" }) {
+function head({
+  title,
+  description,
+  canonical,
+  image,
+  jsonLd,
+  ogType = "website",
+  robots = "index, follow",
+}) {
   const ogImage = image
     ? image.startsWith("http")
       ? image
@@ -60,8 +68,8 @@ function head({ title, description, canonical, image, jsonLd, ogType = "website"
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>${escapeHtml(title)}</title>
     <meta name="description" content="${escapeHtml(description)}" />
-    <meta name="robots" content="index, follow" />
-    <link rel="canonical" href="${SITE}${canonical}" />
+    <meta name="robots" content="${robots}" />
+    ${canonical ? `<link rel="canonical" href="${SITE}${canonical}" />` : ""}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
     <meta name="theme-color" content="#1d2c1a" />
@@ -69,7 +77,7 @@ function head({ title, description, canonical, image, jsonLd, ogType = "website"
     <meta property="og:site_name" content="NutriAliment by Mansi" />
     <meta property="og:title" content="${escapeHtml(title)}" />
     <meta property="og:description" content="${escapeHtml(description)}" />
-    <meta property="og:url" content="${SITE}${canonical}" />
+    ${canonical ? `<meta property="og:url" content="${SITE}${canonical}" />` : ""}
     <meta property="og:image" content="${ogImage}" />
     <meta property="og:locale" content="en_IN" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -262,6 +270,17 @@ for (const condition of conditions) {
   );
 }
 
+// Cloudflare Pages serves this top-level file with a 404 status for unmatched
+// routes, which stops it from falling back to the home-page HTML.
+writeFileSync(
+  "404.html",
+  head({
+    title: "Page not found | NutriAliment by Mansi",
+    description: "The page you were looking for could not be found.",
+    robots: "noindex, follow",
+  }),
+);
+
 // Sitemap
 const urls = [
   { loc: "/", priority: "1.0", changefreq: "monthly" },
@@ -300,5 +319,5 @@ ${urls
 writeFileSync("public/sitemap.xml", sitemap);
 
 console.log(
-  `Generated ${legalPages.length} legal pages, 1 recipe hub, ${recipes.length} recipes, ${conditions.length} condition pages and sitemap.xml.`,
+  `Generated ${legalPages.length} legal pages, 1 recipe hub, ${recipes.length} recipes, ${conditions.length} condition pages, 404.html and sitemap.xml.`,
 );
