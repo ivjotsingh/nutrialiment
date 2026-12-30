@@ -26,7 +26,7 @@ const sectionHref = (hash: string) => (isHome ? hash : `/${hash}`);
 const NAV = [
   { label: "Where we help", href: sectionHref("#where-we-help") },
   { label: "Process", href: sectionHref("#process") },
-  { label: "Pricing", href: sectionHref("#pricing") },
+  { label: "Programme", href: sectionHref("#programme") },
   { label: "Why Mansi", href: sectionHref("#why-mansi") },
   { label: "Stories", href: sectionHref("#stories") },
   { label: "Recipes", href: "/recipes/" },

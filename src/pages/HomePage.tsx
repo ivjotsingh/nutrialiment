@@ -2,7 +2,7 @@ import Hero from "../components/Hero";
 import About from "../components/About";
 import Services from "../components/Services";
 import Process from "../components/Process";
-import Pricing from "../components/Pricing";
+import Programme from "../components/Programme";
 import Fit from "../components/Fit";
 import WhyMansi from "../components/WhyMansi";
 import Stories from "../components/Stories";
@@ -18,7 +18,7 @@ export default function HomePage() {
       <Stories />
       <Services />
       <Process />
-      <Pricing />
+      <Programme />
       <Fit />
       <RecipeStrip />
       <Contact />

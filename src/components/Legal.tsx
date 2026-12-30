@@ -175,7 +175,7 @@ function PrivacyContent() {
 function TermsContent() {
   return (
     <>
-      <LegalMeta>Last updated 1 December 2026</LegalMeta>
+      <LegalMeta>Last updated 30 December 2026</LegalMeta>
       <p>
         These terms govern your use of this website and the nutrition services
         offered by NutriAliment by Mansi. By using the site or booking a service,
@@ -211,11 +211,10 @@ function TermsContent() {
       <h3>4. Payment</h3>
       <p>
         Full payment must be received and confirmed before your programme
-        begins. All payments are final and non-refundable. Future price changes
-        will not affect the plan you have purchased. Prices are shown in US
-        dollars and are one-time; programmes do not auto-renew. Where you pay
-        online, the payment is handled by a third-party payment provider, and
-        we do not store your card, bank or UPI details.
+        begins. All payments are final and non-refundable. Programmes are
+        one-time and do not auto-renew. Where you pay online, the payment is
+        handled by a third-party payment provider, and we do not store your
+        card, bank or UPI details.
       </p>
 
       <h3>5. Client responsibilities</h3>
@@ -329,7 +328,7 @@ function TermsContent() {
 function RefundContent() {
   return (
     <>
-      <LegalMeta>Last updated 1 December 2026</LegalMeta>
+      <LegalMeta>Last updated 30 December 2026</LegalMeta>
       <p>
         This policy explains payment, refunds, plan validity and pauses for
         consultations and programmes booked directly with NutriAliment by
@@ -339,9 +338,8 @@ function RefundContent() {
       <h3>1. Payment</h3>
       <p>
         Full payment is required before your programme begins and is confirmed
-        once received. All payments are final and non-refundable. Future price
-        changes will not affect the plan you have purchased. Prices are in US
-        dollars, are one-time, and do not auto-renew.
+        once received. All payments are final and non-refundable. Programmes
+        are one-time and do not auto-renew.
       </p>
 
       <h3>2. Consultations and availability</h3>

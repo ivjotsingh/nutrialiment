@@ -73,10 +73,10 @@ export default function ConditionPage({ slug }: { slug: string }) {
                 />
               </a>
               <a
-                href="/#pricing"
+                href="/#programme"
                 className="text-[11px] font-bold uppercase tracking-[0.14em] text-moss underline decoration-moss/30 underline-offset-4 hover:text-forest"
               >
-                See pricing
+                See the programme
               </a>
             </div>
           </Reveal>

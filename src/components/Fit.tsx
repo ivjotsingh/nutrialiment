@@ -147,7 +147,7 @@ export default function Fit() {
                 </a>
               </Magnetic>
               <a
-                href="#pricing"
+                href="#programme"
                 className="inline-flex items-center justify-center gap-1.5 px-2 py-2 text-[12px] font-bold uppercase tracking-[0.14em] text-moss transition-colors hover:text-forest"
               >
                 See the programme
